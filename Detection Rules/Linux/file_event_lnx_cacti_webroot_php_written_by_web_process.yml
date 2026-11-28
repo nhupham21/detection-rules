@@ -1,0 +1,38 @@
+title: PHP File Written in Cacti Web Root by Web Server or Shell Process
+id: 23d1ea44-9240-49d3-9768-00be868c537d
+status: experimental
+description: |
+    Detects a .php file created under a Cacti installation path by PHP, the web server, the spine poller or a shell.
+    watchTowr lists new files created by the poller process, and RavenAI an unexpected web shell or marker file, as pivots
+    after 4HTTP2SHELL exploitation. Legitimate Cacti code is written by the package manager or an admin, not by these processes.
+references:
+    - https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection_path:
+        TargetFilename|contains: '/cacti/'
+        TargetFilename|endswith: '.php'
+    selection_writer:
+        - Image|contains: '/php'
+        - Image|endswith:
+              - '/apache2'
+              - '/httpd'
+              - '/spine'
+              - '/sh'
+              - '/bash'
+              - '/dash'
+    condition: all of selection_*
+falsepositives:
+    - Cacti plugin installs or upgrades done through the web UI (match the time against change records)
+    - Installs where Cacti lives outside a path containing /cacti/ will not match; adjust the path
+level: medium

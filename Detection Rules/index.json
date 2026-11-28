@@ -894,6 +894,27 @@
         "updated":  "2026-11-28"
     },
     {
+        "id":  "23d1ea44-9240-49d3-9768-00be868c537d",
+        "title":  "PHP File Written in Cacti Web Root by Web Server or Shell Process",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/file_event_lnx_cacti_webroot_php_written_by_web_process.yml",
+        "logsource":  "linux/file_event",
+        "attack":  [
+                       "T1505.003"
+                   ],
+        "tactics":  [
+                        "persistence"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Cacti 4HTTP2SHELL unpatched guest-account RCE (no CVE)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=584",
+        "updated":  "2026-11-29"
+    },
+    {
         "id":  "2e635140-37d2-48cd-913d-ee473f0b36f9",
         "title":  "Potential CVE-2026-123158 Exploitation - SSH Password Login To Root Or Alpine Account",
         "domain":  "Linux",
@@ -1028,6 +1049,29 @@
                  ],
         "article":  "https://netsec101.com/?p=241",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "60c2cf77-4095-4bbf-9a3d-fd67b80c2a27",
+        "title":  "Suspicious Command Spawned by Cacti Web Server or Poller - Possible 4HTTP2SHELL Exploitation",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_cacti_web_poller_suspicious_child.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1059.004",
+                       "T1105"
+                   ],
+        "tactics":  [
+                        "execution",
+                        "command-and-control"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Cacti 4HTTP2SHELL unpatched guest-account RCE (no CVE)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=584",
+        "updated":  "2026-11-29"
     },
     {
         "id":  "725fec7b-3138-4c73-a077-bef014f69788",
@@ -1335,6 +1379,27 @@
         "updated":  "2026-11-28"
     },
     {
+        "id":  "efe4f9f7-cadc-41a8-b8f0-d7fd9ad6127f",
+        "title":  "Cacti Profile Update Followed by Graph Preview and Realtime Graph - Possible 4HTTP2SHELL Chain",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_cacti_guest_profile_preview_realtime_sequence_correlation.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Cacti 4HTTP2SHELL unpatched guest-account RCE (no CVE)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=584",
+        "updated":  "2026-11-29"
+    },
+    {
         "id":  "d251aa0a-f5e0-4e6a-85f2-31c59d86e62c",
         "title":  "Drupal Installer POST Request - Potential CVE-2026-136716 / CVE-2026-132165 Site Takeover",
         "domain":  "Web/App",
@@ -1511,6 +1576,27 @@
                  ],
         "article":  null,
         "updated":  "2026-11-19"
+    },
+    {
+        "id":  "af338bec-2440-4abd-8619-e984ec9031de",
+        "title":  "Non-Numeric Value Warning on a Cacti Host - 4HTTP2SHELL Hunting",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/cacti_log_non_numeric_value_warning_hunting.yml",
+        "logsource":  "cacti/application",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "Cacti 4HTTP2SHELL unpatched guest-account RCE (no CVE)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=584",
+        "updated":  "2026-11-29"
     },
     {
         "id":  "ab58ceb0-72f2-47c9-ac34-690630e0a2d0",

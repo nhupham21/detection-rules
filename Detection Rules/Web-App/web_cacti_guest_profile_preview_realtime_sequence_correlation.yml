@@ -1,0 +1,110 @@
+title: Cacti Profile Update Request
+id: 79a15d1d-b432-48fb-8b57-83e92d9f520c
+name: cacti_profile_update_request
+status: experimental
+description: |
+    Base rule for the 4HTTP2SHELL sequence correlation. Matches a request to the Cacti user profile update action,
+    the step where the chain stores a value in a per-user display setting.
+references:
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://infosecmonkey.com/cacti-4http2shell-zero-day/
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|endswith: '/auth_profile.php'
+        cs-uri-query|contains: 'action=update_data'
+    condition: selection
+falsepositives:
+    - Users changing their own profile settings (expected; this base rule is not meant to alert on its own)
+level: informational
+---
+title: Cacti Graph Preview Request
+id: d3eb6803-9216-45a4-98d5-c877fc4f3a35
+name: cacti_graph_preview_request
+status: experimental
+description: |
+    Base rule for the 4HTTP2SHELL sequence correlation. Matches the graph_view.php preview action, which reads the
+    stored page-size preference back into a SQL query.
+references:
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|endswith: '/graph_view.php'
+        cs-uri-query|contains: 'action=preview'
+    condition: selection
+falsepositives:
+    - Normal graph browsing in preview mode (expected; this base rule is not meant to alert on its own)
+level: informational
+---
+title: Cacti Realtime Graph Request
+id: 7d465808-b5cb-44ec-be1f-89fbedd54bb0
+name: cacti_realtime_graph_request
+status: experimental
+description: |
+    Base rule for the 4HTTP2SHELL sequence correlation. Matches a request to graph_realtime.php, the page that
+    triggers the realtime poller path where the rewritten command runs.
+references:
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|endswith: '/graph_realtime.php'
+    condition: selection
+falsepositives:
+    - Users opening realtime graphs (expected; this base rule is not meant to alert on its own)
+level: informational
+---
+title: Cacti Profile Update Followed by Graph Preview and Realtime Graph - Possible 4HTTP2SHELL Chain
+id: efe4f9f7-cadc-41a8-b8f0-d7fd9ad6127f
+status: experimental
+description: |
+    Detects one client sending a Cacti profile update, then a graph_view.php preview, then a graph_realtime.php
+    request within ten minutes, the request order RavenAI describes for the 4HTTP2SHELL guest-to-shell chain.
+    Inferred from published analyses; I found no published request samples in the sources I read.
+references:
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+correlation:
+    type: temporal_ordered
+    rules:
+        - cacti_profile_update_request
+        - cacti_graph_preview_request
+        - cacti_realtime_graph_request
+    group-by:
+        - c-ip
+    timespan: 10m
+falsepositives:
+    - A logged-in user who changes the preview page size and then opens a realtime graph; check whether the client is a known admin or NOC address
+level: medium

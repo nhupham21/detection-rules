@@ -1,0 +1,62 @@
+title: Suspicious Command Spawned by Cacti Web Server or Poller - Possible 4HTTP2SHELL Exploitation
+id: 60c2cf77-4095-4bbf-9a3d-fd67b80c2a27
+status: experimental
+description: |
+    Detects a shell running download, reverse-shell, discovery or encoding commands, or such a tool started directly,
+    under the PHP, web server or spine poller processes on a Linux Cacti host. The 4HTTP2SHELL chain rewrites a
+    poller command that a realtime graph request then executes as the Cacti service account (inferred process lineage).
+references:
+    - https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/
+    - https://ravenai.sh/blog/four-requests-to-shell-cacti
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.execution
+    - attack.t1059.004
+    - attack.command-and-control
+    - attack.t1105
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        - ParentImage|contains: '/php'
+        - ParentImage|endswith:
+              - '/apache2'
+              - '/httpd'
+              - '/spine'
+    selection_shell:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+    selection_shell_payload:
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+            - '/dev/tcp/'
+            - 'base64'
+            - 'whoami'
+            - 'nc -'
+            - 'ncat '
+            - 'socat '
+            - 'chmod +x'
+            - 'python -c'
+            - 'python3 -c'
+    selection_direct_tool:
+        Image|endswith:
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+            - '/netcat'
+            - '/socat'
+            - '/whoami'
+            - '/base64'
+    condition: selection_parent and ((selection_shell and selection_shell_payload) or selection_direct_tool)
+falsepositives:
+    - Custom Cacti data input scripts that call curl or wget to poll HTTP APIs (scope by the script path and add a filter)
+    - Other PHP applications on the same host; scope the rule to Cacti servers
+level: high

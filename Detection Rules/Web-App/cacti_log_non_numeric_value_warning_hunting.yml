@@ -1,0 +1,29 @@
+title: Non-Numeric Value Warning on a Cacti Host - 4HTTP2SHELL Hunting
+id: af338bec-2440-4abd-8619-e984ec9031de
+status: experimental
+description: |
+    Hunts for warnings about non-numeric values on a Cacti host. watchTowr notes a warning about a non-numeric value in a
+    graph display setting may be logged when the 4HTTP2SHELL chain runs, while the request still succeeds; RavenAI calls it
+    a PHP warning. Where it lands (PHP or web server error log, or the Cacti log) depends on the setup. The exact text is
+    not published, so this matches the keyword only and needs review.
+references:
+    - https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/
+    - https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/
+    - https://netsec101.com/?p=584
+author: netsec101.com
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.threat-hunting
+logsource:
+    product: cacti
+    service: application
+    definition: 'Requirement: forward the PHP or web server error log and the Cacti log from the Cacti host to the SIEM (locations vary by install).'
+detection:
+    keywords:
+        - 'non-numeric'
+    condition: keywords
+falsepositives:
+    - PHP warnings from unrelated code paths or plugins with sloppy numeric handling
+level: low
