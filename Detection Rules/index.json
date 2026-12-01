@@ -344,6 +344,94 @@
         "updated":  "2026-11-22"
     },
     {
+        "id":  "343e1a93-36da-430b-b720-970323305025",
+        "title":  "GitHub Branch Protection Removed or Signing and Force-Push Rules Changed",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_branch_protection_or_signing_requirement_changed.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1562.001"
+                   ],
+        "tactics":  [
+                        "defense-evasion"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "SAP GitHub incident, reported stolen employee tokens (Project Granite, November 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=632",
+        "updated":  "2026-12-01"
+    },
+    {
+        "id":  "20a118bf-0c33-4456-a141-331a7a3230e4",
+        "title":  "GitHub Git Activity Authenticated With a Classic Personal Access Token",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_classic_pat_git_activity.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1550.001"
+                   ],
+        "tactics":  [
+                        "defense-evasion"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "SAP GitHub incident, reported stolen employee tokens (Project Granite, November 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=632",
+        "updated":  "2026-12-01"
+    },
+    {
+        "id":  "aa421b51-1377-46e7-a151-ba9b3f319167",
+        "title":  "GitHub Protected Branch Override or Rejected Push Using an Access Token",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_protected_branch_override_or_rejected_push_by_token.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1565.001",
+                       "T1550.001"
+                   ],
+        "tactics":  [
+                        "impact",
+                        "defense-evasion"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "SAP GitHub incident, reported stolen employee tokens (Project Granite, November 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=632",
+        "updated":  "2026-12-01"
+    },
+    {
+        "id":  "1550313d-5018-4c24-8e89-72ca663dd413",
+        "title":  "Single GitHub Access Token Clones Many Distinct Repositories Within One Hour",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_token_mass_repository_clone_correlation.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1213.003",
+                       "T1550.001"
+                   ],
+        "tactics":  [
+                        "collection",
+                        "defense-evasion"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "SAP GitHub incident, reported stolen employee tokens (Project Granite, November 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=632",
+        "updated":  "2026-12-01"
+    },
+    {
         "id":  "6d8a889e-1a29-4c85-997f-2504dec3eed4",
         "title":  "JVM Fatal Error Log hs_err_pid Created",
         "domain":  "Cross-Platform",

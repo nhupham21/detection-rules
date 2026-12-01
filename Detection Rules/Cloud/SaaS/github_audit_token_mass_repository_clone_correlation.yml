@@ -1,0 +1,65 @@
+title: GitHub Git Clone or Source Archive Download Using an Access Token
+id: 73613233-1c56-4b42-81ea-1750b63b4979
+name: github_audit_git_clone_or_archive_download_by_token
+status: experimental
+description: |
+    Base rule for the correlation below. Matches GitHub audit log git.clone and repo.download_zip events
+    that carry a hashed token, meaning they were authenticated with a token or key rather than a browser session.
+references:
+    - https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/identifying-audit-log-events-performed-by-an-access-token
+    - https://netsec101.com/?p=632
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.collection
+    - attack.t1213.003
+logsource:
+    product: github
+    service: audit
+    definition: 'Requirement: GitHub enterprise or organisation audit log streamed to the SIEM with Git events included. Git events are not shown in the web UI and the Enterprise Cloud REST API keeps them for 7 days. Token metadata on Git events is in public preview. The correlation counts the repo field (a common GitHub audit field); check your pipeline does not rename it.'
+detection:
+    selection:
+        action:
+            - 'git.clone'
+            - 'repo.download_zip'
+    filter_main_no_token:
+        hashed_token: null
+    condition: selection and not filter_main_no_token
+falsepositives:
+    - CI runners, mirroring jobs, backup tools and code-scanning services that clone many repositories with one token
+level: low
+---
+title: Single GitHub Access Token Clones Many Distinct Repositories Within One Hour
+id: 1550313d-5018-4c24-8e89-72ca663dd413
+status: experimental
+description: |
+    Detects one GitHub access token (grouped by hashed_token) cloning or downloading archives of 25 or more
+    distinct repositories within one hour. In the SAP incident, an insider reported that stolen employee GitHub
+    tokens let attackers copy source code; bulk cloning with a developer's token is how that would look in the audit log.
+    Threshold and logic are inferred, not taken from a published indicator.
+references:
+    - https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/
+    - https://labs.cloudsecurityalliance.org/research/csa-research-note-sap-source-code-token-compromise-20261129/
+    - https://netsec101.com/?p=632
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.collection
+    - attack.t1213.003
+    - attack.defense-evasion
+    - attack.t1550.001
+correlation:
+    type: value_count
+    rules:
+        - github_audit_git_clone_or_archive_download_by_token
+    group-by:
+        - hashed_token
+    timespan: 1h
+    condition:
+        gte: 25
+        field: repo
+falsepositives:
+    - Automation tokens used by CI, backup, mirroring or code-scanning tools; allowlist their hashed_token values after review
+    - Developers bootstrapping a new machine with a script that clones every team repository
+level: medium

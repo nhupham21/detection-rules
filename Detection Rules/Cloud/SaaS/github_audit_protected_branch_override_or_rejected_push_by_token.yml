@@ -1,0 +1,35 @@
+title: GitHub Protected Branch Override or Rejected Push Using an Access Token
+id: aa421b51-1377-46e7-a151-ba9b3f319167
+status: experimental
+description: |
+    Detects a protected-branch requirement being overridden, or a push to a protected branch being rejected,
+    when the event was authenticated with a token or key (hashed_token present). An insider reported that stolen
+    SAP employee GitHub tokens let attackers alter source code; a token pushing straight at protected branches,
+    successfully or not, is the integrity signal to chase. Inferred logic; no published indicator.
+references:
+    - https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/
+    - https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise
+    - https://netsec101.com/?p=632
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.impact
+    - attack.t1565.001
+    - attack.defense-evasion
+    - attack.t1550.001
+logsource:
+    product: github
+    service: audit
+    definition: 'Requirement: GitHub enterprise or organisation audit log streamed to the SIEM; token metadata (hashed_token, programmatic_access_type) present on events.'
+detection:
+    selection:
+        action:
+            - 'protected_branch.policy_override'
+            - 'protected_branch.rejected_ref_update'
+    filter_main_no_token:
+        hashed_token: null
+    condition: selection and not filter_main_no_token
+falsepositives:
+    - Release automation or bots that hold bypass rights on protected branches; allowlist their actor or hashed_token
+    - Developers whose local Git client pushes to a protected branch by mistake (rejected_ref_update)
+level: medium

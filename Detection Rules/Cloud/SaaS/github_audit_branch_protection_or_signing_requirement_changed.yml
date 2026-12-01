@@ -1,0 +1,34 @@
+title: GitHub Branch Protection Removed or Signing and Force-Push Rules Changed
+id: 343e1a93-36da-430b-b720-970323305025
+status: experimental
+description: |
+    Detects GitHub audit log events where branch protection is deleted, a repository ruleset is deleted, or the
+    required-signature, force-push or admin-enforcement settings of a protected branch are changed. An attacker
+    who wants to alter source code, as an insider reported in the SAP incident, has to get past these controls first.
+    Inferred logic; no published indicator.
+references:
+    - https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/
+    - https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise
+    - https://netsec101.com/?p=632
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+logsource:
+    product: github
+    service: audit
+    definition: 'Requirement: GitHub enterprise or organisation audit log streamed to the SIEM.'
+detection:
+    selection:
+        action:
+            - 'protected_branch.destroy'
+            - 'protected_branch.update_signature_requirement_enforcement_level'
+            - 'protected_branch.update_allow_force_pushes_enforcement_level'
+            - 'protected_branch.update_admin_enforced'
+            - 'repository_ruleset.destroy'
+    condition: selection
+falsepositives:
+    - Repository administrators reorganising branch rules or migrating from branch protection to rulesets
+    - The update events may also fire when a setting is tightened, not only loosened; check the new value in the event
+level: medium
