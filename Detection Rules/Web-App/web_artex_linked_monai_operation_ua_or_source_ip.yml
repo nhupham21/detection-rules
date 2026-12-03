@@ -1,0 +1,30 @@
+title: Web Request With User-Agent or Source IP From the ARTEX-Linked MONAI Label Operation
+id: 08e4b8c7-5b97-4883-9c5f-42a1c30d85fc
+status: test
+description: |
+    Detects web requests with the User-Agent or from the source IP that Previdian published for an operation it links
+    to ARTEX with moderate confidence, which exploited a MONAI Label honeypot in November 2026. Both values are
+    attacker-controlled or reassignable; a hit is a reason to review everything else the source did, not proof of ARTEX.
+references:
+    - https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-133968
+    - https://netsec101.com/?p=650
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-133968
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_ua:
+        cs-user-agent: 'ARTEX-CVE2026-133968'
+    selection_ip:
+        c-ip: '193.32.148.31'
+    condition: 1 of selection_*
+falsepositives:
+    - Your own authorised tests that reuse the published User-Agent; exclude their source IPs
+    - The source IP may be reassigned to an unrelated customer of the hosting provider after the operation ends
+level: medium

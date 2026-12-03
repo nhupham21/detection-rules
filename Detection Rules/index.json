@@ -803,6 +803,27 @@
         "updated":  "2026-11-23"
     },
     {
+        "id":  "0b7ef67b-2126-4685-8f72-1b6ad74e4281",
+        "title":  "Git Checkout Spawning a Shell or Interpreter on an Agentic Pentest Host",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_agent_host_git_checkout_spawns_interpreter.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1059.004"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "ARTEX agents turned against their operators in lab tests, and the ARTEX-linked MONAI Label operation (CVE-2026-133968)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=650",
+        "updated":  "2026-12-03"
+    },
+    {
         "id":  "82a7bb2c-e41d-4241-8367-913ab6251b2a",
         "title":  "Image Converter, PHP or CUPS Filter Spawning Download Tool or Suspicious Shell as Service Account",
         "domain":  "Linux",
@@ -2003,6 +2024,27 @@
                  ],
         "article":  "https://netsec101.com/2026/11/22/artex-agentic-ai-pentest-framework-sigma-detection-rules/",
         "updated":  "2026-11-22"
+    },
+    {
+        "id":  "08e4b8c7-5b97-4883-9c5f-42a1c30d85fc",
+        "title":  "Web Request With User-Agent or Source IP From the ARTEX-Linked MONAI Label Operation",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_artex_linked_monai_operation_ua_or_source_ip.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "medium",
+        "status":  "test",
+        "case":  "ARTEX agents turned against their operators in lab tests, and the ARTEX-linked MONAI Label operation (CVE-2026-133968)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=650",
+        "updated":  "2026-12-03"
     },
     {
         "id":  "ffd31285-6675-4535-90f7-af9404d20863",

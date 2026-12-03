@@ -1,0 +1,42 @@
+title: Git Checkout Spawning a Shell or Interpreter on an Agentic Pentest Host
+id: 0b7ef67b-2126-4685-8f72-1b6ad74e4281
+status: experimental
+description: |
+    Hunts for a git checkout process that starts a shell, scripting interpreter or download tool. NebuSec showed that a
+    target can plant a malicious Git configuration in an exposed .git directory so that recovering the repository runs
+    code on the machine of the agent that recovers it. Scope this to hosts or containers that run AI pentest agents.
+references:
+    - https://nebusec.ai/research/artexpot/
+    - https://baldur.dk/blog/artex-go-hack-yourself/
+    - https://netsec101.com/?p=650
+author: netsec101.com
+date: 2026-12-01
+tags:
+    - attack.execution
+    - attack.t1059.004
+    - detection.threat-hunting
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith: '/git'
+        ParentCommandLine|contains: 'checkout'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/zsh'
+            - '/python'
+            - '/python3'
+            - '/perl'
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+    condition: all of selection_*
+falsepositives:
+    - Legitimate post-checkout hooks, smudge filters or Git LFS in repositories your own team cloned on the same host
+    - Developer workstations; do not deploy this outside dedicated agent hosts without heavy tuning
+level: low
