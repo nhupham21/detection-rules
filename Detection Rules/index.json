@@ -1047,6 +1047,50 @@
         "updated":  "2026-11-18"
     },
     {
+        "id":  "e2d226bb-db95-4365-b269-2f022ee1c6e0",
+        "title":  "Python Interpreter Writes SSH Authorized Keys Or Cron Files On Linux",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/file_event_lnx_python_writes_ssh_keys_or_cron.yml",
+        "logsource":  "linux/file_event",
+        "attack":  [
+                       "T1098.004",
+                       "T1053.003"
+                   ],
+        "tactics":  [
+                        "persistence"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "MONAI Label datastore path traversal (CVE-2026-133968, GHSA-qc22-rmgc-vg94)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=382",
+        "updated":  "2026-12-03"
+    },
+    {
+        "id":  "c473ee4e-df72-4d6d-8b73-d4604dcacadc",
+        "title":  "Python Startup Hook Sitecustomize Or Usercustomize Created On Linux",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/file_event_lnx_python_sitecustomize_usercustomize_creation.yml",
+        "logsource":  "linux/file_event",
+        "attack":  [
+                       "T1546.018"
+                   ],
+        "tactics":  [
+                        "persistence",
+                        "privilege-escalation"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "MONAI Label datastore path traversal (CVE-2026-133968, GHSA-qc22-rmgc-vg94)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=382",
+        "updated":  "2026-12-03"
+    },
+    {
         "id":  "7fd81d3d-f4d9-4b13-85b8-61f056e16923",
         "title":  "SAP NetWeaver Java Server Outbound LDAP or RMI Connection to Public IP - Linux",
         "domain":  "Linux",
@@ -1113,6 +1157,27 @@
                  ],
         "article":  "https://netsec101.com/2026/11/22/cve-2025-42884-sap-netweaver-portal-jndi-kev-sigma-detection-rules/",
         "updated":  "2026-11-22"
+    },
+    {
+        "id":  "d571b32e-2a17-4ac5-bded-ee3d5628170b",
+        "title":  "Shell Or Network Tool Spawned By MONAI Label Server Or Its Task Process",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_monai_label_shell_or_network_tool_child.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1059.004"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "MONAI Label datastore path traversal (CVE-2026-133968, GHSA-qc22-rmgc-vg94)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=382",
+        "updated":  "2026-12-03"
     },
     {
         "id":  "8b70f30f-bb47-49f3-b398-4ff7379f0ca2",
@@ -1400,6 +1465,27 @@
         "updated":  "2026-11-16"
     },
     {
+        "id":  "07f34ede-b119-4c8a-b18c-eeb09da4ca74",
+        "title":  "Traffic With IP Addresses From Amazon Cairn Campaign Report",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_cairn_campaign_amazon_reported_ips.yml",
+        "logsource":  "firewall",
+        "attack":  [
+
+                   ],
+        "tactics":  [
+
+                    ],
+        "level":  "medium",
+        "status":  "test",
+        "case":  "MONAI Label datastore path traversal (CVE-2026-133968, GHSA-qc22-rmgc-vg94)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=382",
+        "updated":  "2026-12-03"
+    },
+    {
         "id":  "3ac6dd7a-0751-45db-be40-32bc3a17e16e",
         "title":  "API Specification Fetch Followed by a Route Sweep From the Same Client",
         "domain":  "Web/App",
@@ -1599,6 +1685,27 @@
                  ],
         "article":  "https://netsec101.com/?p=326",
         "updated":  "2026-11-18"
+    },
+    {
+        "id":  "580a8863-e255-42ca-a57b-f3735ae7f382",
+        "title":  "MONAI Label Datastore Upload With Path Traversal In Image Or Tag Parameter",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_monai_label_datastore_upload_path_traversal.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "MONAI Label datastore path traversal (CVE-2026-133968, GHSA-qc22-rmgc-vg94)",
+        "cves":  [
+                     "CVE-2026-133968"
+                 ],
+        "article":  "https://netsec101.com/?p=382",
+        "updated":  "2026-12-03"
     },
     {
         "id":  "cd9b774f-9fdd-4533-8134-4d7d7ee541f5",

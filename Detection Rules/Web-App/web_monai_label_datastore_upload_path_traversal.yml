@@ -1,0 +1,39 @@
+title: MONAI Label Datastore Upload With Path Traversal In Image Or Tag Parameter
+id: 580a8863-e255-42ca-a57b-f3735ae7f382
+status: test
+description: |
+    Detects PUT requests to the MONAI Label datastore upload routes where the image or tag query
+    parameter contains a dot-dot sequence, a slash, a backslash or their URL-encoded forms.
+    CVE-2026-133968 (GHSA-qc22-rmgc-vg94, fixed in 0.8.6) lets these parameters write files outside
+    the datastore. Needs HTTP access logs, which MONAI Label only writes with --access_log, or the logs
+    of a reverse proxy in front of it.
+references:
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-133968
+    - https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+    - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+    - https://netsec101.com/?p=382
+author: netsec101.com
+date: 2026-11-21
+modified: 2026-12-01
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-133968
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_method:
+        cs-method: 'PUT'
+    selection_uri:
+        cs-uri-stem|endswith:
+            - '/datastore/'
+            - '/datastore/image'
+            - '/datastore/label'
+    selection_param:
+        cs-uri-query|re: '(?i)(^|&)(image|tag)=[^&]*(\.\.|/|\\|%2f|%5c|%2e%2e|%252f|%255c)'
+    condition: all of selection_*
+falsepositives:
+    - Authorised vulnerability scanning or penetration tests against the MONAI Label server
+    - Custom clients that send image IDs containing folder separators; confirm with the data owners and filter on their source addresses
+level: high

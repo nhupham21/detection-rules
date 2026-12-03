@@ -1,0 +1,40 @@
+title: Python Interpreter Writes SSH Authorized Keys Or Cron Files On Linux
+id: e2d226bb-db95-4365-b269-2f022ee1c6e0
+status: experimental
+description: |
+    Detects a Python interpreter creating or modifying authorized_keys or cron files. The MONAI Label
+    advisory GHSA-qc22-rmgc-vg94 names SSH keys and cron as routes from its arbitrary file write to
+    code execution, and the server is a Python process, so that write would presumably come from python.
+    Inferred from the advisory; Amazon only describes the sitecustomize.py route.
+references:
+    - https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+    - https://netsec101.com/?p=382
+author: netsec101.com
+date: 2026-11-21
+tags:
+    - attack.persistence
+    - attack.t1098.004
+    - attack.t1053.003
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection_image:
+        Image|contains: '/python'
+    selection_target_keys:
+        TargetFilename|endswith:
+            - '/.ssh/authorized_keys'
+            - '/.ssh/authorized_keys2'
+    selection_target_cron:
+        TargetFilename|startswith:
+            - '/etc/cron.d/'
+            - '/etc/cron.hourly/'
+            - '/etc/cron.daily/'
+            - '/var/spool/cron/'
+    selection_target_crontab:
+        TargetFilename: '/etc/crontab'
+    condition: selection_image and 1 of selection_target_*
+falsepositives:
+    - Configuration management written in Python (Ansible modules, Salt) that manages SSH keys or cron entries; filter on the service account or parent
+    - cloud-init writing authorized_keys on first boot
+level: medium

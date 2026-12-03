@@ -1,0 +1,30 @@
+title: Traffic With IP Addresses From Amazon Cairn Campaign Report
+id: 07f34ede-b119-4c8a-b18c-eeb09da4ca74
+status: test
+description: |
+    Detects traffic to or from the two IP addresses Amazon Threat Intelligence says appear in records
+    dated September 8 to 10, 2026, in its report on the Cairn AI agent campaign that exploited a
+    medical imaging application. Amazon does not state the role of the addresses, so treat a match
+    as a lead for a retro-hunt, not proof of compromise.
+references:
+    - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+    - https://netsec101.com/?p=382
+author: netsec101.com
+date: 2026-11-21
+tags:
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection_dst:
+        dst_ip:
+            - '142.4.98.145'
+            - '142.4.107.34'
+    selection_src:
+        src_ip:
+            - '142.4.98.145'
+            - '142.4.107.34'
+    condition: 1 of selection_*
+falsepositives:
+    - Infrastructure reuse; the addresses may have been reassigned since September 2026
+level: medium
