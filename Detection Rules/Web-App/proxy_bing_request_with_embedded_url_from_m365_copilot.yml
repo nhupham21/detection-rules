@@ -1,0 +1,40 @@
+title: Bing Request Carrying an Embedded URL Loaded From a Microsoft 365 Copilot Page
+id: 17297a42-a78c-4f73-b06e-9338d89c36c1
+status: experimental
+description: |
+    Hunting rule. Detects browser requests to Bing whose query string contains a full URL, sent from a Microsoft 365
+    Copilot web page. ReLeak and SearchLeak both moved stolen data out by having Bing fetch an attacker URL on the
+    browser's behalf, via a Bing search-by-image URL. The Referer host list and the query match are my inference, not
+    published indicators, and the rule only sees traffic your proxy decrypts.
+references:
+    - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+    - https://www.varonis.com/blog/searchleak
+    - https://netsec101.com/?p=678
+author: netsec101.com
+date: 2026-12-04
+tags:
+    - attack.exfiltration
+    - attack.t1567
+    - detection.threat-hunting
+logsource:
+    category: proxy
+    definition: 'Requirement: forward proxy or secure web gateway with TLS inspection for bing.com that logs the full query string and the Referer header. Copilot inside desktop apps may not send a Referer or may bypass the proxy.'
+detection:
+    selection_host:
+        cs-host|endswith: 'bing.com'
+    selection_referrer:
+        cs-referrer|contains:
+            - 'microsoft365.com'
+            - 'copilot.cloud.microsoft'
+            - 'office.com'
+    selection_embedded_url:
+        c-uri-query|contains:
+            - 'http://'
+            - 'https://'
+            - 'http%3A%2F%2F'
+            - 'https%3A%2F%2F'
+    condition: all of selection_*
+falsepositives:
+    - Users clicking Bing search or image results from Copilot answers that legitimately carry a source URL
+    - Copilot web-grounding citations that link back through Bing
+level: low

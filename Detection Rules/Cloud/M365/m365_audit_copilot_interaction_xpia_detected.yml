@@ -1,0 +1,34 @@
+title: Microsoft 365 Copilot Read a Resource Flagged for Cross-Prompt Injection
+id: d1de096a-ba86-4d8f-a652-52e2d4033204
+status: experimental
+description: |
+    Detects a CopilotInteraction audit record in which Microsoft flagged a cross prompt injection attack (XPIA) in a
+    resource Copilot read to answer the user, such as an inbound email. ReLeak, EchoLeak and similar chains start with
+    instructions hidden in content Copilot retrieves; a hit means hostile instructions reached the model, whether or not
+    they worked. ReLeak itself bypassed Microsoft's injection protections, so absence of hits is not proof of safety.
+references:
+    - https://learn.microsoft.com/en-us/purview/audit-copilot
+    - https://learn.microsoft.com/en-us/office/office-365-management-api/copilot-schema
+    - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+    - https://netsec101.com/?p=678
+author: netsec101.com
+date: 2026-12-04
+tags:
+    - attack.initial-access
+    - attack.t1566
+    - attack.collection
+    - attack.t1114.002
+logsource:
+    product: m365
+    service: audit
+    definition: 'Requirement: Microsoft Purview audit (Standard) enabled and CopilotInteraction records (RecordType 261, Workload Copilot) shipped to the SIEM, e.g. via the Office 365 Management Activity API catch-all Audit.General content type. XPIADetected is a boolean in each entry of the CopilotEventData.AccessedResources array; map the path to how your pipeline flattens arrays.'
+detection:
+    selection_operation:
+        Operation: 'CopilotInteraction'
+    selection_xpia:
+        CopilotEventData.AccessedResources.XPIADetected: true
+    condition: all of selection_*
+falsepositives:
+    - Phishing simulations or red-team emails that carry prompt-injection text on purpose
+    - Security newsletters, research mail or tickets that quote prompt-injection examples
+level: medium

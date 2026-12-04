@@ -323,6 +323,50 @@
         "updated":  "2026-11-22"
     },
     {
+        "id":  "9357d214-b98f-4ff1-9bd5-d21efec15f54",
+        "title":  "Microsoft 365 Copilot Created a File in OneDrive or SharePoint",
+        "domain":  "Cloud-M365",
+        "path":  "Detection Rules/Cloud/M365/m365_audit_copilot_created_file_hunting.yml",
+        "logsource":  "m365/audit",
+        "attack":  [
+                       "T1567"
+                   ],
+        "tactics":  [
+                        "exfiltration"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "ReLeak: zero-click data exfiltration chains in Microsoft 365 Copilot (Cato AI Labs, December 2026)",
+        "cves":  [
+                     "CVE-2026-78501"
+                 ],
+        "article":  "https://netsec101.com/?p=678",
+        "updated":  "2026-12-04"
+    },
+    {
+        "id":  "d1de096a-ba86-4d8f-a652-52e2d4033204",
+        "title":  "Microsoft 365 Copilot Read a Resource Flagged for Cross-Prompt Injection",
+        "domain":  "Cloud-M365",
+        "path":  "Detection Rules/Cloud/M365/m365_audit_copilot_interaction_xpia_detected.yml",
+        "logsource":  "m365/audit",
+        "attack":  [
+                       "T1566",
+                       "T1114.002"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "collection"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "ReLeak: zero-click data exfiltration chains in Microsoft 365 Copilot (Cato AI Labs, December 2026)",
+        "cves":  [
+                     "CVE-2026-78501"
+                 ],
+        "article":  "https://netsec101.com/?p=678",
+        "updated":  "2026-12-04"
+    },
+    {
         "id":  "26d77d79-fab9-49c2-8354-1507caf2637c",
         "title":  "GitHub Audit Event Referencing Barracuda ARTEX-Style CI Workflow or Branch Names",
         "domain":  "Cloud-SaaS",
@@ -1550,6 +1594,27 @@
                  ],
         "article":  "https://netsec101.com/?p=241",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "17297a42-a78c-4f73-b06e-9338d89c36c1",
+        "title":  "Bing Request Carrying an Embedded URL Loaded From a Microsoft 365 Copilot Page",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/proxy_bing_request_with_embedded_url_from_m365_copilot.yml",
+        "logsource":  "proxy",
+        "attack":  [
+                       "T1567"
+                   ],
+        "tactics":  [
+                        "exfiltration"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "ReLeak: zero-click data exfiltration chains in Microsoft 365 Copilot (Cato AI Labs, December 2026)",
+        "cves":  [
+                     "CVE-2026-78501"
+                 ],
+        "article":  "https://netsec101.com/?p=678",
+        "updated":  "2026-12-04"
     },
     {
         "id":  "8d2db544-b525-4e65-9bb3-fad5250d6ca7",

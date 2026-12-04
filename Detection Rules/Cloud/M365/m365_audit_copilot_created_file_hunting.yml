@@ -1,0 +1,32 @@
+title: Microsoft 365 Copilot Created a File in OneDrive or SharePoint
+id: 9357d214-b98f-4ff1-9bd5-d21efec15f54
+status: experimental
+description: |
+    Hunting rule. Lists CopilotInteraction audit records in which Copilot created a resource, such as a Word, Excel,
+    PowerPoint or PDF file saved to OneDrive or SharePoint. In the ReLeak generated-file chain, a Copilot-written file
+    carried a data-bearing link that Microsoft background processing fetched minutes later. Review created files from
+    the exposure window for external links, starting with interactions that also read external email.
+references:
+    - https://learn.microsoft.com/en-us/purview/audit-copilot
+    - https://learn.microsoft.com/en-us/office/office-365-management-api/copilot-schema
+    - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+    - https://netsec101.com/?p=678
+author: netsec101.com
+date: 2026-12-04
+tags:
+    - attack.exfiltration
+    - attack.t1567
+    - detection.threat-hunting
+logsource:
+    product: m365
+    service: audit
+    definition: 'Requirement: Microsoft Purview audit (Standard) enabled and CopilotInteraction records (RecordType 261, Workload Copilot) shipped to the SIEM. Action is a string in each entry of the CopilotEventData.AccessedResources array (Microsoft examples show "Read"); check the casing of create in your own records.'
+detection:
+    selection_operation:
+        Operation: 'CopilotInteraction'
+    selection_create:
+        CopilotEventData.AccessedResources.Action: 'create'
+    condition: all of selection_*
+falsepositives:
+    - Every legitimate "draft a document" request; this is a review list, not an alert
+level: low
