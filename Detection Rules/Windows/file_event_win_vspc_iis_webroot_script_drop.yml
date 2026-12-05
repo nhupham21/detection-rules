@@ -1,0 +1,34 @@
+title: Server-Side Script File Created In IIS Default Web Root On Veeam Service Provider Console Host
+id: f306bf0f-f3a4-4436-8046-3bb5f688ea92
+status: experimental
+description: |
+    Detects creation of ASP.NET or classic ASP script files under C:\inetpub\wwwroot\, the folder Bishop Fox wrote to
+    when chaining CVE-2026-58073 and CVE-2026-58072 into code execution on Veeam Service Provider Console.
+    Deploy it on VSPC servers; the logic is generic web shell drop detection and is an inference, not a published IOC.
+references:
+    - https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console
+    - https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities
+    - https://netsec101.com/?p=689
+author: netsec101.com
+date: 2026-12-06
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - cve.2026-58072
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith: 'C:\inetpub\wwwroot\'
+        TargetFilename|endswith:
+            - '.aspx'
+            - '.ashx'
+            - '.asmx'
+            - '.asp'
+            - '.cshtml'
+    condition: selection
+falsepositives:
+    - VSPC installs, upgrades and patches, and other legitimate web deployments to the Default Web Site. Suppress during change windows or by the installer process (msiexec.exe) after checking it on your build.
+level: medium

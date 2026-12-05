@@ -2070,6 +2070,52 @@
         "updated":  "2026-11-16"
     },
     {
+        "id":  "c584d6f1-77cd-4789-8815-831467a36f6e",
+        "title":  "Veeam Service Provider Console Agent File Transfer Into IIS Web Root - CVE-2026-58072",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/vspc_cve_2026_58072_saving_file_web_root.yml",
+        "logsource":  "veeam/vspc",
+        "attack":  [
+                       "T1190",
+                       "T1505.003"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "persistence"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Veeam Service Provider Console agent impersonation + file write (CVE-2026-58073, CVE-2026-58072)",
+        "cves":  [
+                     "CVE-2026-58073",
+                     "CVE-2026-58072"
+                 ],
+        "article":  "https://netsec101.com/?p=689",
+        "updated":  "2026-12-06"
+    },
+    {
+        "id":  "e4b9e686-f7d0-40e0-9b17-cbf19a04274e",
+        "title":  "Veeam Service Provider Console CVE-2026-58072 File-Transfer Exploit Attempt - Log Signature",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/vspc_cve_2026_58072_suspicios_call_log.yml",
+        "logsource":  "veeam/vspc",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "Veeam Service Provider Console agent impersonation + file write (CVE-2026-58073, CVE-2026-58072)",
+        "cves":  [
+                     "CVE-2026-58073",
+                     "CVE-2026-58072"
+                 ],
+        "article":  "https://netsec101.com/?p=689",
+        "updated":  "2026-12-06"
+    },
+    {
         "id":  "0c218c42-4489-4ca9-be5d-6bfe3e99986f",
         "title":  "Web Request With ARTEX Default User-Agent or Agent Canary Placeholder Values",
         "domain":  "Web/App",
@@ -2261,5 +2307,50 @@
                  ],
         "article":  "https://netsec101.com/?p=328",
         "updated":  "2026-11-18"
+    },
+    {
+        "id":  "f306bf0f-f3a4-4436-8046-3bb5f688ea92",
+        "title":  "Server-Side Script File Created In IIS Default Web Root On Veeam Service Provider Console Host",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/file_event_win_vspc_iis_webroot_script_drop.yml",
+        "logsource":  "windows/file_event",
+        "attack":  [
+                       "T1505.003"
+                   ],
+        "tactics":  [
+                        "persistence"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Veeam Service Provider Console agent impersonation + file write (CVE-2026-58073, CVE-2026-58072)",
+        "cves":  [
+                     "CVE-2026-58073",
+                     "CVE-2026-58072"
+                 ],
+        "article":  "https://netsec101.com/?p=689",
+        "updated":  "2026-12-06"
+    },
+    {
+        "id":  "012972ea-f9aa-47ea-8aa1-27b3978fa470",
+        "title":  "Shell Spawned By IIS Worker Or Veeam Service Provider Console Process",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_vspc_web_portal_shell_child.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1059.001",
+                       "T1059.003"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Veeam Service Provider Console agent impersonation + file write (CVE-2026-58073, CVE-2026-58072)",
+        "cves":  [
+                     "CVE-2026-58073",
+                     "CVE-2026-58072"
+                 ],
+        "article":  "https://netsec101.com/?p=689",
+        "updated":  "2026-12-06"
     }
 ]

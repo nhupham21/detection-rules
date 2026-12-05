@@ -1,0 +1,38 @@
+title: Shell Spawned By IIS Worker Or Veeam Service Provider Console Process
+id: 012972ea-f9aa-47ea-8aa1-27b3978fa470
+status: experimental
+description: |
+    Detects cmd.exe or PowerShell started by the IIS worker process or by Veeam Service Provider Console processes
+    named by Field Effect (Veeam.VSPortal.exe, Veeam.Manager.Agent.exe). After a CVE-2026-58072 file drop, a web shell
+    runs inside the IIS application pool, so a shell child is the likely next trace. Inferred post-exploitation logic.
+references:
+    - https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities
+    - https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console
+    - https://netsec101.com/?p=689
+author: netsec101.com
+date: 2026-12-06
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1059.003
+    - cve.2026-58072
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+            - '\Veeam.VSPortal.exe'
+            - '\Veeam.Manager.Agent.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: all of selection_*
+falsepositives:
+    - The VSPC management agent can run scripts by design (VSPC has a web PowerShell console). Baseline Veeam.Manager.Agent.exe children for two weeks and filter known script paths before alerting.
+    - Other IIS applications on the same server that shell out legitimately.
+level: high

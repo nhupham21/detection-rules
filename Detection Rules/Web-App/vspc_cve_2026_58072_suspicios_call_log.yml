@@ -1,0 +1,29 @@
+title: Veeam Service Provider Console CVE-2026-58072 File-Transfer Exploit Attempt - Log Signature
+id: e4b9e686-f7d0-40e0-9b17-cbf19a04274e
+status: test
+description: |
+    Detects the misspelled "Suspicios call from channel Id" error that the ServerEndpointDownloadAcceptor
+    of a patched Veeam Service Provider Console writes when a peer calls the removed file-transfer path.
+    Bishop Fox describes any occurrence as an attempted CVE-2026-58072 exploit.
+references:
+    - https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console
+    - https://www.veeam.com/kb4893
+    - https://netsec101.com/?p=689
+author: netsec101.com
+date: 2026-12-06
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-58072
+    - detection.emerging-threats
+logsource:
+    product: veeam
+    service: vspc
+    definition: 'Requirements: ship the VSPC text logs from %ProgramData%\Veeam\Veeam Availability Console\Log\ to your SIEM as raw lines'
+detection:
+    keywords:
+        - 'Suspicios call from channel Id'
+    condition: keywords
+falsepositives:
+    - None expected; the misspelled string is specific to this code path. Confirm the exact wording on your own build, log strings can change between versions.
+level: high
