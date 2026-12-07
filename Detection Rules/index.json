@@ -1773,6 +1773,27 @@
         "updated":  "2026-11-18"
     },
     {
+        "id":  "3e061db9-bd69-4899-aec8-af90284e7bfb",
+        "title":  "LiteLLM Proxy Request With Dynamic GCS Callback Parameters - CVE-2026-145672",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_litellm_cve_2026_145672_callback_param_request.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "LiteLLM Enterprise proxy unauthenticated file read (CVE-2026-145672)",
+        "cves":  [
+                     "CVE-2026-145672"
+                 ],
+        "article":  "https://netsec101.com/2026/12/07/litellm-cve-2026-145672-enterprise-master-key-leak-sigma-detection-rules/",
+        "updated":  "2026-12-07"
+    },
+    {
         "id":  "580a8863-e255-42ca-a57b-f3735ae7f382",
         "title":  "MONAI Label Datastore Upload With Path Traversal In Image Or Tag Parameter",
         "domain":  "Web/App",

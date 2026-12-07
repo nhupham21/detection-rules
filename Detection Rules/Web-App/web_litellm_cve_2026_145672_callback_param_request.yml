@@ -1,0 +1,35 @@
+title: LiteLLM Proxy Request With Dynamic GCS Callback Parameters - CVE-2026-145672
+id: 3e061db9-bd69-4899-aec8-af90284e7bfb
+status: experimental
+description: |
+    Detects POST requests to a LiteLLM proxy whose JSON body carries the per-request callback keys
+    named in the vendor's WAF mitigation for CVE-2026-145672 (gcs_path_service_account,
+    standard_callback_dynamic_params). On Enterprise-licensed proxies these keys let an unauthenticated
+    caller make the proxy read a local file and send it to an attacker-chosen URL.
+    Requires request-body logging (WAF, API gateway or reverse proxy); plain access logs do not carry the body.
+references:
+    - https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8
+    - https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy
+    - https://netsec101.com/2026/12/07/litellm-cve-2026-145672-enterprise-master-key-leak-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-07
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-145672
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_method:
+        cs-method: 'POST'
+    selection_body:
+        # Non-standard field: map to your WAF / API gateway request-body field in the sigma pipeline.
+        request_body|contains:
+            - 'gcs_path_service_account'
+            - 'standard_callback_dynamic_params'
+    condition: all of selection_*
+falsepositives:
+    - Internal applications that legitimately pass per-request GCS logging parameters to the proxy (rare; confirm with the owning team, then filter by client IP or API key alias)
+    - Authorised vulnerability scanning
+level: high
