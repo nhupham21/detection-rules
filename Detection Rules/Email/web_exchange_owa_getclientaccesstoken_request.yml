@@ -1,0 +1,32 @@
+title: Outlook on the Web GetClientAccessToken Request - Possible Add-in Token Theft
+id: 66b2c18e-6f00-4ccd-b094-c5aa3c98f5ee
+status: experimental
+description: |
+    Detects OWA service requests for the GetClientAccessToken action. Proofpoint reported that TA488's OWAReaper,
+    delivered through the earlier OWA XSS CVE-2026-42897, used installed add-ins to request OAuth tokens through
+    GetClientAccessToken. Proofpoint does not describe IIS log entries; the service.svc request format matched
+    here is my assumption and must be checked in your own logs.
+    Add-ins also call it legitimately, so this is a hunting rule: look for users or source addresses that do not
+    normally use add-ins, especially right after they opened external mail in OWA.
+references:
+    - https://www.proofpoint.com/us/blog/threat-insight/cleaning-out-inboxes-ta488-comes-outlook-another-half-click-exploit
+    - https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/getclientaccesstoken-operation
+    - https://netsec101.com/?p=759
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1528
+    - detection.threat-hunting
+logsource:
+    category: webserver
+    definition: 'Requirements: IIS W3C logs from Exchange servers with cs-uri-stem and cs-uri-query; check the exact OWA request format in your own logs first'
+detection:
+    selection_uri:
+        cs-uri-stem|endswith: '/owa/service.svc'
+    selection_action:
+        cs-uri-query|contains: 'action=GetClientAccessToken'
+    condition: all of selection_*
+falsepositives:
+    - Legitimate Outlook add-ins (CRM, archiving, e-signature) requesting tokens for their users; baseline by user and add-in before alerting
+level: low

@@ -521,6 +521,48 @@
         "updated":  "2026-11-16"
     },
     {
+        "id":  "7ddfe493-b81c-489a-b299-8b3ff4d5968c",
+        "title":  "Outlook on the Web Access From Internet Explorer or Edge IE Mode - CVE-2026-145693 Exposure",
+        "domain":  "Email",
+        "path":  "Detection Rules/Email/web_exchange_owa_legacy_ie_user_agent.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1203"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "Exchange Server OWA XSS zero-day (CVE-2026-145693)",
+        "cves":  [
+                     "CVE-2026-145693"
+                 ],
+        "article":  "https://netsec101.com/?p=759",
+        "updated":  "2026-12-08"
+    },
+    {
+        "id":  "66b2c18e-6f00-4ccd-b094-c5aa3c98f5ee",
+        "title":  "Outlook on the Web GetClientAccessToken Request - Possible Add-in Token Theft",
+        "domain":  "Email",
+        "path":  "Detection Rules/Email/web_exchange_owa_getclientaccesstoken_request.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1528"
+                   ],
+        "tactics":  [
+                        "credential-access"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "Exchange Server OWA XSS zero-day (CVE-2026-145693)",
+        "cves":  [
+                     "CVE-2026-145693"
+                 ],
+        "article":  "https://netsec101.com/?p=759",
+        "updated":  "2026-12-08"
+    },
+    {
         "id":  "f0ade3d8-3877-4830-83f2-6d97006ca11c",
         "title":  "Entra ID Directory Role Assigned to a Service Principal by an Application",
         "domain":  "Identity",
@@ -2177,6 +2219,48 @@
                  ],
         "article":  "https://netsec101.com/?p=650",
         "updated":  "2026-12-03"
+    },
+    {
+        "id":  "e3eec6f7-f19f-4a08-9183-88662766b4c3",
+        "title":  "Exchange EEMS M2 OWA CSP Mitigation Removed via PowerShell - CVE-2026-145693",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/posh_ps_exchange_eems_m2_owa_csp_mitigation_removed.yml",
+        "logsource":  "windows/ps_script",
+        "attack":  [
+                       "T1562.001"
+                   ],
+        "tactics":  [
+                        "defense-evasion"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Exchange Server OWA XSS zero-day (CVE-2026-145693)",
+        "cves":  [
+                     "CVE-2026-145693"
+                 ],
+        "article":  "https://netsec101.com/?p=759",
+        "updated":  "2026-12-08"
+    },
+    {
+        "id":  "12fcabd2-c0ee-41a8-9ca3-e150e7f57fc2",
+        "title":  "Exchange Emergency Mitigation Service Disabled or Mitigation Blocked",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/win_exchange_emergency_mitigation_disabled_or_blocked.yml",
+        "logsource":  "windows/msexchange-management",
+        "attack":  [
+                       "T1562.001"
+                   ],
+        "tactics":  [
+                        "defense-evasion"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Exchange Server OWA XSS zero-day (CVE-2026-145693)",
+        "cves":  [
+                     "CVE-2026-145693"
+                 ],
+        "article":  "https://netsec101.com/?p=759",
+        "updated":  "2026-12-08"
     },
     {
         "id":  "ffd31285-6675-4535-90f7-af9404d20863",

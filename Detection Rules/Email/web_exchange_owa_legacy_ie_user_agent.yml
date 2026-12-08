@@ -1,0 +1,32 @@
+title: Outlook on the Web Access From Internet Explorer or Edge IE Mode - CVE-2026-145693 Exposure
+id: 7ddfe493-b81c-489a-b299-8b3ff4d5968c
+status: experimental
+description: |
+    Detects Outlook on the web (OWA) requests from browsers that report a Trident or MSIE user agent, which covers
+    Internet Explorer and Microsoft Edge in IE mode. Microsoft says the CSP-based mitigation for CVE-2026-145693
+    does not protect these browsers, so these users stay exposed until a security update is installed.
+references:
+    - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693
+    - https://netsec101.com/?p=759
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1203
+    - cve.2026-145693
+    - detection.threat-hunting
+logsource:
+    category: webserver
+    definition: 'Requirements: IIS W3C logs from Exchange servers (or the reverse proxy in front of them) with the cs(User-Agent) field enabled'
+detection:
+    selection_owa:
+        cs-uri-stem|startswith: '/owa/'
+    selection_ua:
+        cs-user-agent|contains:
+            - 'Trident/'
+            - 'MSIE '
+    condition: all of selection_*
+falsepositives:
+    - Legitimate users on legacy browsers or IE mode site lists (that is the point; use the results to move them to a modern browser)
+    - Monitoring probes that send an old user agent string
+level: low
