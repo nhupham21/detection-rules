@@ -1,0 +1,77 @@
+title: GitHub Pull Request Created
+id: be764c2a-9cdf-4306-804d-5a7198e76bea
+name: github_pull_request_created
+status: experimental
+description: Base rule for the correlation below. Matches pull request creation events in the GitHub audit log.
+references:
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1677
+logsource:
+    product: github
+    service: audit
+detection:
+    selection:
+        action: 'pull_request.create'
+    condition: selection
+falsepositives:
+    - Every pull request; this base rule is not meant to alert on its own
+level: low
+---
+title: GitHub Pull Request Closed Without Merge
+id: 0e4f2dbd-92d5-4b09-ba60-693816f62a47
+name: github_pull_request_closed_unmerged
+status: experimental
+description: Base rule for the correlation below. Matches pull requests closed without being merged.
+references:
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1677
+logsource:
+    product: github
+    service: audit
+detection:
+    selection:
+        action: 'pull_request.close'
+    condition: selection
+falsepositives:
+    - Every abandoned pull request; this base rule is not meant to alert on its own
+level: low
+---
+title: GitHub Pull Request Opened and Closed Unmerged Within Two Minutes by the Same Actor
+id: b64a349c-cf77-490c-9b48-47904283a24f
+status: experimental
+description: |
+    Detects a pull request that the same actor opens and then closes without merging within two minutes.
+    In the December 2026 HashiCorp CI compromise, the attacker opened pull requests only to trigger CI jobs
+    that dumped secrets, then closed them within minutes (one was open under two seconds, per Aikido).
+    Humans rarely do this; bots and attackers abusing bot accounts do.
+references:
+    - https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+    - https://attack.mitre.org/techniques/T1677/
+    - https://netsec101.com/?p=761
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1677
+correlation:
+    type: temporal_ordered
+    rules:
+        - github_pull_request_created
+        - github_pull_request_closed_unmerged
+    group-by:
+        - actor
+        - repo
+        - pull_request_id
+    timespan: 2m
+falsepositives:
+    - Automation that opens and closes pull requests by design (dependency bots, release tooling); allowlist those actors
+    - A developer who opens a pull request against the wrong branch and closes it immediately
+level: medium

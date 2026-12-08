@@ -1,0 +1,30 @@
+title: Connection to HashiCorp CI Breach Infrastructure IPs - December 2026
+id: 383902cc-1d10-46ac-b016-d6cd3e799075
+status: test
+description: |
+    Detects network connections to IP addresses published as indicators of the December 5, 2026 HashiCorp CI
+    compromise: three IPs from HashiCorp bulletin HCSEC-2026-64 and one test-webhook source from Aikido's analysis.
+    A hit from a build runner, developer machine or cloud workload may mean CI secrets were sent out.
+references:
+    - https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+    - https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+    - https://netsec101.com/?p=761
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.exfiltration
+    - attack.t1041
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection:
+        dst_ip:
+            - '154.192.25.245'
+            - '32.197.127.15'
+            - '84.75.40.249'
+            - '82.47.0.124'
+    condition: selection
+falsepositives:
+    - Unlikely; these are infrastructure IPs tied to the incident. Hosting IPs get reassigned, so lower the level once the indicators are a few months old.
+level: high

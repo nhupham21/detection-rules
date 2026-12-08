@@ -1,0 +1,31 @@
+title: GitHub Actions Workflow Run on Branch Named Like HashiCorp CI Breach Probes
+id: 18c807fb-eb27-41f5-b14e-338e0ccf1d82
+status: test
+description: |
+    Detects GitHub Actions workflow runs whose head branch matches the branch names Aikido observed in the
+    December 5, 2026 HashiCorp CI compromise (probe-NNNN-*, ci/envprobe-*, ci/awsex-*, ci/preview-env-*).
+    The attacker pushed these branches from bot accounts and opened short-lived pull requests to run
+    secret-dumping workflows and tests. Use it to retro-hunt your own organisation for a copycat or the same actor.
+references:
+    - https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+    - https://netsec101.com/?p=761
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1677
+    - detection.emerging-threats
+logsource:
+    product: github
+    service: audit
+    definition: 'Requirements: GitHub organization or enterprise audit log via audit log streaming or the REST API; workflow run events are not shown in the web interface'
+detection:
+    selection_action:
+        action: 'workflows.created_workflow_run'
+    selection_branch:
+        head_branch|re: '^(probe-[0-9]{4}-|ci/(envprobe|awsex|preview-env)-)'
+    condition: all of selection_*
+falsepositives:
+    - Legitimate branches that happen to follow the same naming (for example a team that really uses ci/preview-env-); check the workflow file changed on the branch
+level: high

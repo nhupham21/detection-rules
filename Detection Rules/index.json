@@ -367,6 +367,27 @@
         "updated":  "2026-12-04"
     },
     {
+        "id":  "18c807fb-eb27-41f5-b14e-338e0ccf1d82",
+        "title":  "GitHub Actions Workflow Run on Branch Named Like HashiCorp CI Breach Probes",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_workflow_run_on_hashicorp_probe_branch.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1677"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "HashiCorp CI compromise via bot accounts (HCSEC-2026-64)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=761",
+        "updated":  "2026-12-08"
+    },
+    {
         "id":  "26d77d79-fab9-49c2-8354-1507caf2637c",
         "title":  "GitHub Audit Event Referencing Barracuda ARTEX-Style CI Workflow or Branch Names",
         "domain":  "Cloud-SaaS",
@@ -451,6 +472,27 @@
                  ],
         "article":  "https://netsec101.com/?p=632",
         "updated":  "2026-12-01"
+    },
+    {
+        "id":  "b64a349c-cf77-490c-9b48-47904283a24f",
+        "title":  "GitHub Pull Request Opened and Closed Unmerged Within Two Minutes by the Same Actor",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_pull_request_opened_and_closed_quickly_correlation.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1677"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "HashiCorp CI compromise via bot accounts (HCSEC-2026-64)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=761",
+        "updated":  "2026-12-08"
     },
     {
         "id":  "1550313d-5018-4c24-8e89-72ca663dd413",
@@ -1474,6 +1516,48 @@
                  ],
         "article":  "https://netsec101.com/?p=244",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "383902cc-1d10-46ac-b016-d6cd3e799075",
+        "title":  "Connection to HashiCorp CI Breach Infrastructure IPs - December 2026",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_hashicorp_ci_breach_ioc_ips.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1041"
+                   ],
+        "tactics":  [
+                        "exfiltration"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "HashiCorp CI compromise via bot accounts (HCSEC-2026-64)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=761",
+        "updated":  "2026-12-08"
+    },
+    {
+        "id":  "ddc10562-3fe5-46df-a46a-24fe46944988",
+        "title":  "DNS Query for HashiCorp CI Breach Exfiltration Domains - December 2026",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/dns_hashicorp_ci_breach_ioc_domains.yml",
+        "logsource":  "dns",
+        "attack":  [
+                       "T1567.004"
+                   ],
+        "tactics":  [
+                        "exfiltration"
+                    ],
+        "level":  "medium",
+        "status":  "test",
+        "case":  "HashiCorp CI compromise via bot accounts (HCSEC-2026-64)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=761",
+        "updated":  "2026-12-08"
     },
     {
         "id":  "fab7f5f8-1bbc-4629-a5b3-8e525e57ffb3",

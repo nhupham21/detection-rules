@@ -1,0 +1,33 @@
+title: DNS Query for HashiCorp CI Breach Exfiltration Domains - December 2026
+id: ddc10562-3fe5-46df-a46a-24fe46944988
+status: test
+description: |
+    Detects DNS queries for domains published as indicators of the December 5, 2026 HashiCorp CI compromise:
+    euploading.com and the app.lhr.life tunnel domain (HashiCorp HCSEC-2026-64), including the two tunnel
+    subdomains Aikido observed receiving stolen secrets. app.lhr.life appears to be a shared public tunnelling
+    domain, so the match also catches unrelated tunnel use; treat those hits as worth a look on build hosts.
+references:
+    - https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+    - https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+    - https://netsec101.com/?p=761
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.exfiltration
+    - attack.t1567.004
+    - detection.emerging-threats
+logsource:
+    category: dns
+detection:
+    selection_exact:
+        query:
+            - 'euploading.com'
+            - 'app.lhr.life'
+    selection_subdomain:
+        query|endswith:
+            - '.euploading.com'
+            - '.app.lhr.life'
+    condition: 1 of selection_*
+falsepositives:
+    - Developers using public tunnels on the app.lhr.life domain for testing; scope the rule to CI runners and build hosts if this is common
+level: medium
