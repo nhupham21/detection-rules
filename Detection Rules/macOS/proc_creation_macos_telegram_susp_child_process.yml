@@ -1,0 +1,43 @@
+title: Telegram for macOS Spawns Shell, Script Interpreter or Downloader
+id: f2a8d1b7-298c-4154-b489-d106df9212cf
+status: experimental
+description: |
+    Detects the Telegram app on macOS (Telegram.app, assumed from the default bundle layout to cover both
+    Telegram Desktop and the native Telegram for macOS app; verify on your fleet) starting a Unix shell,
+    osascript, a script interpreter or a downloader. The December 2026 voice message demo reportedly ran on
+    macOS; a real payload is likely to start one of these. The behaviour is inferred from the bug class, not
+    from published exploit telemetry.
+references:
+    - https://x.com/k_firsov/status/2129867812432732298
+    - https://t.me/durov/581
+    - https://netsec101.com/?p=785
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1203
+    - attack.t1059.004
+    - attack.t1059.002
+logsource:
+    category: process_creation
+    product: macos
+detection:
+    selection_parent:
+        ParentImage|endswith: '/Telegram.app/Contents/MacOS/Telegram'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/zsh'
+            - '/dash'
+            - '/osascript'
+            - '/python3'
+            - '/perl'
+            - '/ruby'
+            - '/curl'
+            - '/nscurl'
+    condition: all of selection_*
+falsepositives:
+    - A user running a received shell script from inside Telegram
+    - Third-party Telegram builds that call helper scripts (check the parent path and code signature)
+level: high

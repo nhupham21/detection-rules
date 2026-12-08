@@ -1,0 +1,60 @@
+title: Telegram Desktop Spawns Shell, Script Host or LOLBin
+id: dd9e4e19-83ba-4f9f-bcf7-9a8e5ce28346
+status: experimental
+description: |
+    Detects Telegram Desktop (Telegram.exe) starting a command shell, PowerShell, a script host or a common
+    download/proxy-execution binary. Code execution through a crafted voice message, as disclosed for Telegram
+    on 2026-12-07, runs inside the Telegram process; any payload that goes beyond memory is likely to start one
+    of these. The behaviour is inferred from the bug class, not from published exploit telemetry.
+references:
+    - https://x.com/k_firsov/status/2129867812432732298
+    - https://t.me/durov/581
+    - https://netsec101.com/?p=785
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1203
+    - attack.t1059.001
+    - attack.t1059.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\Telegram.exe'
+    selection_child_image:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+            - '\curl.exe'
+    selection_child_ofn:
+        OriginalFileName:
+            - 'Cmd.Exe'
+            - 'PowerShell.EXE'
+            - 'pwsh.dll'
+            - 'wscript.exe'
+            - 'cscript.exe'
+            - 'MSHTA.EXE'
+            - 'RUNDLL32.EXE'
+            - 'REGSVR32.EXE'
+            - 'CertUtil.exe'
+            - 'bitsadmin.exe'
+            - 'curl.exe'
+    filter_optional_photo_viewer:
+        # Opening a received picture with the legacy Windows Photo Viewer runs through rundll32
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains: 'PhotoViewer.dll'
+    condition: selection_parent and 1 of selection_child_* and not 1 of filter_optional_*
+falsepositives:
+    - A user opening a received .bat, .cmd, .vbs, .js or .hta file from inside Telegram (worth a look anyway)
+    - Image or file viewers registered through rundll32 other than Windows Photo Viewer
+level: high

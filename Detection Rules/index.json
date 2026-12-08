@@ -1445,6 +1445,29 @@
         "updated":  "2026-11-16"
     },
     {
+        "id":  "8afc2318-4a60-4e17-b6b6-5890e3531c98",
+        "title":  "Telegram Desktop on Linux Spawns Shell, Interpreter or Downloader",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_telegram_desktop_susp_child_process.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1203",
+                       "T1059.004",
+                       "T1059.006"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Telegram one-tap voice message RCE (FFmpeg, December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=785",
+        "updated":  "2026-12-08"
+    },
+    {
         "id":  "be2235c4-7763-45ed-8069-29826d11f456",
         "title":  "XVD Miner Staging or Persistence Files Created - N-central 4EverAble2Shell Campaign",
         "domain":  "Linux",
@@ -1467,6 +1490,29 @@
                  ],
         "article":  "https://netsec101.com/?p=240",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "f2a8d1b7-298c-4154-b489-d106df9212cf",
+        "title":  "Telegram for macOS Spawns Shell, Script Interpreter or Downloader",
+        "domain":  "macOS",
+        "path":  "Detection Rules/macOS/proc_creation_macos_telegram_susp_child_process.yml",
+        "logsource":  "macos/process_creation",
+        "attack":  [
+                       "T1203",
+                       "T1059.004",
+                       "T1059.002"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Telegram one-tap voice message RCE (FFmpeg, December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=785",
+        "updated":  "2026-12-08"
     },
     {
         "id":  "f7666d18-c033-4f47-a0e3-51877cec0583",
@@ -2585,5 +2631,49 @@
                  ],
         "article":  "https://netsec101.com/?p=689",
         "updated":  "2026-12-06"
+    },
+    {
+        "id":  "dd9e4e19-83ba-4f9f-bcf7-9a8e5ce28346",
+        "title":  "Telegram Desktop Spawns Shell, Script Host or LOLBin",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_telegram_desktop_susp_child_process.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1203",
+                       "T1059.001",
+                       "T1059.003"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "Telegram one-tap voice message RCE (FFmpeg, December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=785",
+        "updated":  "2026-12-08"
+    },
+    {
+        "id":  "b69213ca-ad46-4d5e-8ee8-76b277ba0951",
+        "title":  "Telegram Desktop Starts an Unusual Child Process - Hunting",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_telegram_desktop_unusual_child_hunting.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1203"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "Telegram one-tap voice message RCE (FFmpeg, December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=785",
+        "updated":  "2026-12-08"
     }
 ]

@@ -1,0 +1,47 @@
+title: Telegram Desktop on Linux Spawns Shell, Interpreter or Downloader
+id: 8afc2318-4a60-4e17-b6b6-5890e3531c98
+status: experimental
+description: |
+    Detects Telegram Desktop on Linux starting a shell, a script interpreter or a downloader, other than the
+    xdg-open helper it uses to open links and files. Code execution through a crafted voice message would run
+    inside the Telegram process; a payload that touches the system is likely to start one of these. The
+    behaviour is inferred from the bug class, not from published exploit telemetry.
+references:
+    - https://x.com/k_firsov/status/2129867812432732298
+    - https://t.me/durov/581
+    - https://netsec101.com/?p=785
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1203
+    - attack.t1059.004
+    - attack.t1059.006
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/Telegram'
+            - '/telegram-desktop'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/zsh'
+            - '/python'
+            - '/python3'
+            - '/perl'
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+    filter_main_xdg_open:
+        CommandLine|contains: '/xdg-open'
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - Desktop environments that open files through other shell-script helpers (add them to the filter)
+    - A user running a received script from inside Telegram
+level: medium

@@ -1,0 +1,38 @@
+title: Telegram Desktop Starts an Unusual Child Process - Hunting
+id: b69213ca-ad46-4d5e-8ee8-76b277ba0951
+status: experimental
+description: |
+    Lists every process Telegram Desktop (Telegram.exe) starts on Windows, except its own updater, Windows
+    Error Reporting and common browsers. Use it to baseline what Telegram normally launches in your fleet and
+    to retro-hunt for code execution through malicious media in the weeks before you patched.
+references:
+    - https://x.com/k_firsov/status/2129867812432732298
+    - https://github.com/telegramdesktop/tdesktop/releases
+    - https://netsec101.com/?p=785
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1203
+    - detection.threat-hunting
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\Telegram.exe'
+    filter_main_updater:
+        Image|endswith: '\Updater.exe'
+    filter_main_wer:
+        Image|endswith: '\WerFault.exe'
+    filter_optional_browsers:
+        Image|endswith:
+            - '\chrome.exe'
+            - '\msedge.exe'
+            - '\firefox.exe'
+            - '\brave.exe'
+            - '\opera.exe'
+    condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*
+falsepositives:
+    - Every program a user opens from a received file (viewers, editors, archive tools); expect volume
+level: low
