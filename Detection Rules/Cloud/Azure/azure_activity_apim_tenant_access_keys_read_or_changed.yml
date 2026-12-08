@@ -1,0 +1,37 @@
+title: Azure API Management Tenant Access Keys Read, Regenerated or Access Settings Changed
+id: c29fa8a1-ccf6-463a-9384-2de7ea8e82aa
+status: experimental
+description: |
+    Detects reads and regeneration of API Management tenant access keys, and writes to tenant settings, through
+    Azure Resource Manager. Tenant access keys sign the SharedAccessSignature tokens used by the retired direct
+    management API, which per Anders Kristiansen does not use Entra ID or Azure RBAC and is not recorded in the
+    Activity log. Per BleepingComputer, Microsoft lists tokens for the direct management APIs among data exposed by
+    CVE-2026-139934. In my judgement, reading these keys or changing tenant access settings is rare outside planned work.
+references:
+    - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934
+    - https://learn.microsoft.com/en-us/azure/api-management/breaking-changes/direct-management-api-retirement-march-2025
+    - https://anderskristiansen.com/post/2026/apim-legacy-access/
+    - https://netsec101.com/?p=763
+author: netsec101.com
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1555.006
+    - attack.persistence
+    - attack.t1098.001
+    - cve.2026-139934
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection_tenant:
+        operationName:
+            - 'MICROSOFT.APIMANAGEMENT/SERVICE/TENANT/LISTSECRETS/ACTION'
+            - 'MICROSOFT.APIMANAGEMENT/SERVICE/TENANT/REGENERATEPRIMARYKEY/ACTION'
+            - 'MICROSOFT.APIMANAGEMENT/SERVICE/TENANT/REGENERATESECONDARYKEY/ACTION'
+            - 'MICROSOFT.APIMANAGEMENT/SERVICE/TENANT/WRITE'
+    condition: selection_tenant
+falsepositives:
+    - Key regeneration as part of the credential rotation Microsoft recommends for CVE-2026-139934 (expected now; confirm it matches your change record)
+    - TENANT/WRITE also covers tenant policy configuration (Microsoft describes it as "Set policy configuration for the tenant or Update tenant access information details"); check the request to see whether access settings changed
+level: medium

@@ -153,6 +153,50 @@
         "updated":  "2026-11-22"
     },
     {
+        "id":  "3c9c71a3-0360-445a-a1a6-53b5b5c01ac6",
+        "title":  "Azure API Management Secrets Read via Resource Manager",
+        "domain":  "Cloud-Azure",
+        "path":  "Detection Rules/Cloud/Azure/azure_activity_apim_secret_values_read.yml",
+        "logsource":  "azure/activitylogs",
+        "attack":  [
+                       "T1555.006"
+                   ],
+        "tactics":  [
+                        "credential-access"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "Azure API Management Classic incorrect authorization (CVE-2026-139934)",
+        "cves":  [
+                     "CVE-2026-139934"
+                 ],
+        "article":  "https://netsec101.com/?p=763",
+        "updated":  "2026-12-08"
+    },
+    {
+        "id":  "c29fa8a1-ccf6-463a-9384-2de7ea8e82aa",
+        "title":  "Azure API Management Tenant Access Keys Read, Regenerated or Access Settings Changed",
+        "domain":  "Cloud-Azure",
+        "path":  "Detection Rules/Cloud/Azure/azure_activity_apim_tenant_access_keys_read_or_changed.yml",
+        "logsource":  "azure/activitylogs",
+        "attack":  [
+                       "T1555.006",
+                       "T1098.001"
+                   ],
+        "tactics":  [
+                        "credential-access",
+                        "persistence"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Azure API Management Classic incorrect authorization (CVE-2026-139934)",
+        "cves":  [
+                     "CVE-2026-139934"
+                 ],
+        "article":  "https://netsec101.com/?p=763",
+        "updated":  "2026-12-08"
+    },
+    {
         "id":  "3c3f0ea3-b47b-47c1-96f1-59e7ea4f1ee3",
         "title":  "Azure App Service Basic Auth Publishing Policy Changed",
         "domain":  "Cloud-Azure",
