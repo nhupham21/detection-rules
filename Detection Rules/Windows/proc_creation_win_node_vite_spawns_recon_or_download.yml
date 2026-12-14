@@ -1,0 +1,49 @@
+title: Vite Dev Server Node Process Spawns Shell for Recon or Download - CVE-2026-140097
+id: d3f8dcad-2647-40c2-9ba5-bd5dd5e2f186
+status: test
+description: |
+    Detects node.exe running Vite starting cmd.exe or PowerShell with discovery or download commands, or starting
+    curl, certutil, whoami or hostname directly. Unit 42 saw attackers who exploited CVE-2026-140097 run whoami and
+    hostname, test egress with curl and PowerShell Net.WebClient, check curl with curl -V, download a loader through
+    start /b cmd /c and verify it with PowerShell and certutil, all through execSync in the dev server process.
+references:
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+    - https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7
+    - https://netsec101.com/?p=876
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.command-and-control
+    - attack.t1105
+    - cve.2026-140097
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith: '\node.exe'
+        ParentCommandLine|contains: 'vite'
+    selection_shell:
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains:
+            - 'whoami'
+            - 'hostname'
+            - 'curl'
+            - 'certutil'
+            - 'powershell'
+            - 'Net.WebClient'
+            - 'start /b'
+    selection_direct:
+        Image|endswith:
+            - '\curl.exe'
+            - '\certutil.exe'
+            - '\whoami.exe'
+            - '\hostname.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection_parent and (selection_shell or selection_direct)
+falsepositives:
+    - Vite plugins or project scripts that shell out during development (for example to read the git hostname or fetch assets with curl); baseline per project and exclude exact command lines
+level: high

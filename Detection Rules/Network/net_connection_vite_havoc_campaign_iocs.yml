@@ -1,0 +1,32 @@
+title: Network Connection With Vite CVE-2026-140097 Havoc Campaign Infrastructure
+id: 1691a928-548f-4270-87c5-6fd32244af75
+status: test
+description: |
+    Detects host network connections to the Stage-2 Havoc C2 domain verify.windows-upgrade.app or the staging server
+    167.254.242.39, and inbound connections from the exploit source 185.189.160.75, all published by Unit 42 for the
+    December 2026 exploitation of Vite CVE-2026-140097. IP indicators age quickly; review after 30 days.
+references:
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+    - https://netsec101.com/?p=876
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.t1105
+    - cve.2026-140097
+    - detection.emerging-threats
+logsource:
+    category: network_connection
+    definition: 'Requirements: Sysmon event 3 (Windows or Linux) or EDR network events with destination hostname and IP'
+detection:
+    selection_domain:
+        DestinationHostname|endswith: '.windows-upgrade.app'
+    selection_ip_out:
+        DestinationIp: '167.254.242.39'
+    selection_ip_in:
+        SourceIp: '185.189.160.75'
+    condition: 1 of selection_*
+falsepositives:
+    - Reassigned IP addresses after the operator moves on
+level: high

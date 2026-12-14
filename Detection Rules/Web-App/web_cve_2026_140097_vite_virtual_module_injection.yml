@@ -1,0 +1,49 @@
+title: Vite Dev Server Virtual Module Injection Attempt - CVE-2026-140097
+id: 70802aa5-8e24-437b-9bdf-8466fa49bcc7
+status: test
+description: |
+    Detects requests to the Vite dev server virtual modules __vite-browser-external and __vite-optional-peer-dep
+    whose suffix carries code or file-read markers. Vite advisory GHSA-p4f5-76q4-ffq7 (CVE-2026-140097) shows the
+    suffix is embedded unescaped into generated JavaScript, and Unit 42 saw attackers send unauthenticated GET
+    requests to these paths with injected import.meta.glob code calling getBuiltinModule("node:child_process").
+references:
+    - https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+    - https://netsec101.com/?p=876
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-140097
+    - detection.emerging-threats
+logsource:
+    category: webserver
+    definition: 'Requirements: access logs from the reverse proxy, load balancer or WAF in front of the Vite dev server, with the full request URI (path and query)'
+detection:
+    selection_path:
+        cs-uri-stem|contains:
+            - '/@id/__vite-browser-external:'
+            - '/@id/__vite-optional-peer-dep:'
+    selection_marker:
+        - cs-uri-stem|contains:
+              - 'getBuiltinModule'
+              - 'child_process'
+              - 'execSync'
+              - 'import.meta.glob'
+              - '/@fs/'
+              - '%2F@fs%2F'
+              - '%60'
+              - '`'
+              - '%3B'
+              - ';'
+        - cs-uri-query|contains:
+              - 'getBuiltinModule'
+              - 'child_process'
+              - 'execSync'
+              - 'import.meta.glob'
+    condition: all of selection_*
+falsepositives:
+    - Authorised vulnerability scanning of the dev server
+    - Unusual package names reaching the browser-external module that contain a semicolon (not expected for npm package names)
+level: high

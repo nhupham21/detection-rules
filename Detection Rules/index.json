@@ -1700,6 +1700,28 @@
         "updated":  "2026-11-23"
     },
     {
+        "id":  "38f9dac1-a7f5-4786-98d1-34b423be118a",
+        "title":  "Kubernetes Pods API Path Requested With Internet Explorer 11 User-Agent - Havoc C2 Masquerade",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/proxy_havoc_c2_kubernetes_pods_ie11_useragent.yml",
+        "logsource":  "proxy",
+        "attack":  [
+                       "T1071.001",
+                       "T1001.003"
+                   ],
+        "tactics":  [
+                        "command-and-control"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "Vite dev server RCE exploited to deliver Havoc (CVE-2026-140097)",
+        "cves":  [
+                     "CVE-2026-140097"
+                 ],
+        "article":  "https://netsec101.com/?p=876",
+        "updated":  "2026-12-14"
+    },
+    {
         "id":  "185aa0a0-dcd3-4a2e-843f-a167baacc63c",
         "title":  "Long-Lived or Very Large Connection to Web Ports 443/8443 - Nginx HTTP/2 Hunting",
         "domain":  "Network",
@@ -1719,6 +1741,28 @@
                  ],
         "article":  null,
         "updated":  "2026-11-19"
+    },
+    {
+        "id":  "1691a928-548f-4270-87c5-6fd32244af75",
+        "title":  "Network Connection With Vite CVE-2026-140097 Havoc Campaign Infrastructure",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_connection_vite_havoc_campaign_iocs.yml",
+        "logsource":  "network_connection",
+        "attack":  [
+                       "T1071.001",
+                       "T1105"
+                   ],
+        "tactics":  [
+                        "command-and-control"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "Vite dev server RCE exploited to deliver Havoc (CVE-2026-140097)",
+        "cves":  [
+                     "CVE-2026-140097"
+                 ],
+        "article":  "https://netsec101.com/?p=876",
+        "updated":  "2026-12-14"
     },
     {
         "id":  "adecead4-c193-458b-9914-d2fd1a9e8466",
@@ -2377,6 +2421,27 @@
         "updated":  "2026-12-06"
     },
     {
+        "id":  "70802aa5-8e24-437b-9bdf-8466fa49bcc7",
+        "title":  "Vite Dev Server Virtual Module Injection Attempt - CVE-2026-140097",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_cve_2026_140097_vite_virtual_module_injection.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "Vite dev server RCE exploited to deliver Havoc (CVE-2026-140097)",
+        "cves":  [
+                     "CVE-2026-140097"
+                 ],
+        "article":  "https://netsec101.com/?p=876",
+        "updated":  "2026-12-14"
+    },
+    {
         "id":  "0c218c42-4489-4ca9-be5d-6bfe3e99986f",
         "title":  "Web Request With ARTEX Default User-Agent or Agent Canary Placeholder Values",
         "domain":  "Web/App",
@@ -2789,5 +2854,28 @@
                  ],
         "article":  "https://netsec101.com/?p=785",
         "updated":  "2026-12-08"
+    },
+    {
+        "id":  "d3f8dcad-2647-40c2-9ba5-bd5dd5e2f186",
+        "title":  "Vite Dev Server Node Process Spawns Shell for Recon or Download - CVE-2026-140097",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_node_vite_spawns_recon_or_download.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1059.003",
+                       "T1105"
+                   ],
+        "tactics":  [
+                        "execution",
+                        "command-and-control"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "Vite dev server RCE exploited to deliver Havoc (CVE-2026-140097)",
+        "cves":  [
+                     "CVE-2026-140097"
+                 ],
+        "article":  "https://netsec101.com/?p=876",
+        "updated":  "2026-12-14"
     }
 ]

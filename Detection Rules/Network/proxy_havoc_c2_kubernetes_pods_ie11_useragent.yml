@@ -1,0 +1,30 @@
+title: Kubernetes Pods API Path Requested With Internet Explorer 11 User-Agent - Havoc C2 Masquerade
+id: 38f9dac1-a7f5-4786-98d1-34b423be118a
+status: experimental
+description: |
+    Detects proxy requests to a /api/v1/pods path sent with an Internet Explorer 11 (Trident/7.0) User-Agent.
+    Unit 42 reports that the customised Havoc Demon dropped after CVE-2026-140097 exploitation beacons over HTTPS
+    to /api/v1/pods with an IE11 User-Agent to look like Kubernetes API traffic. Real Kubernetes clients do not
+    send an IE11 User-Agent. The exact User-Agent string was not published, so this match is an inference.
+references:
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+    - https://netsec101.com/?p=876
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.t1001.003
+    - detection.threat-hunting
+logsource:
+    category: proxy
+    definition: 'Requirements: forward proxy or TLS-inspecting gateway logs with full URI and User-Agent; without TLS inspection the path is not visible for HTTPS'
+detection:
+    selection_uri:
+        c-uri|contains: '/api/v1/pods'
+    selection_ua:
+        c-useragent|contains: 'Trident/7.0'
+    condition: all of selection_*
+falsepositives:
+    - Legacy monitoring tools that query a Kubernetes API through an embedded IE11 browser control (unlikely)
+level: medium
