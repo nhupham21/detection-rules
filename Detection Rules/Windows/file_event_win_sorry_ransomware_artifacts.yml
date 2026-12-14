@@ -1,0 +1,33 @@
+title: Sorry Ransomware File Artifacts - .sorry Extension or MSBuild Temp Files
+id: e184837a-8443-4d65-9173-3433c7c9ff98
+status: test
+description: |
+    Detects files with the .sorry extension, and MSBuild.exe writing the .tmpab or .tmpac temporary files that the
+    Sorry encryptor creates before renaming each file to .sorry. Unit 42 observed the extensions on Exchange servers
+    after exploitation of NemesIIS (CVE-2026-142748) on December 12 and 13, 2026. That MSBuild.exe is the process
+    writing the temporary files is an inference from the encryptor running inside an MSBuild inline task.
+references:
+    - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+    - https://netsec101.com/?p=874
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.impact
+    - attack.t1486
+    - cve.2026-142748
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection_ext:
+        TargetFilename|endswith: '.sorry'
+    selection_tmp:
+        Image|endswith: '\MSBuild.exe'
+        TargetFilename|endswith:
+            - '.tmpab'
+            - '.tmpac'
+    condition: 1 of selection_*
+falsepositives:
+    - Unlikely; a user file that happens to end in .sorry
+level: critical

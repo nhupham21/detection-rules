@@ -1,0 +1,32 @@
+title: Network Traffic With NemesIIS Sorry Ransomware Infrastructure
+id: adecead4-c193-458b-9914-d2fd1a9e8466
+status: test
+description: |
+    Detects inbound traffic from either of the two IP addresses Unit 42 published for the Sorry ransomware operator
+    exploiting NemesIIS (CVE-2026-142748) in December 2026 (both sent exploit requests), and outbound traffic to the
+    payload host that served data.js and received encryptor beacons. IP indicators age quickly; review after 30 days.
+references:
+    - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+    - https://netsec101.com/?p=874
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-142748
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection_src:
+        src_ip:
+            - '168.144.137.247'
+            - '198.211.104.54'
+    selection_dst:
+        dst_ip: '198.211.104.54'
+    condition: 1 of selection_*
+falsepositives:
+    - Reassigned cloud IP addresses after the operator moves on
+level: medium

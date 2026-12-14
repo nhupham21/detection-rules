@@ -1,0 +1,49 @@
+title: Database Service Stopped by IIS Worker or MSBuild Child Process
+id: 0a83f6bf-cd72-4d27-a9e4-ccb161f1da57
+status: experimental
+description: |
+    Detects net, sc, taskkill or PowerShell started by w3wp.exe or MSBuild.exe and used to stop SQL Server or MySQL.
+    Unit 42 reports that the Sorry ransomware deployed through NemesIIS (CVE-2026-142748) stops SQL Server and MySQL
+    services before encrypting, but does not say how. This rule covers the command-line route only (inference).
+references:
+    - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+    - https://netsec101.com/?p=874
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.impact
+    - attack.t1489
+    - cve.2026-142748
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+            - '\MSBuild.exe'
+    selection_tool:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+            - '\sc.exe'
+            - '\taskkill.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_action:
+        CommandLine|contains:
+            - 'stop'
+            - 'Stop-Service'
+            - '/im '
+    selection_service:
+        CommandLine|contains:
+            - 'MSSQL'
+            - 'SQLServer'
+            - 'SQLAgent'
+            - 'sqlservr'
+            - 'MySQL'
+            - 'mysqld'
+    condition: all of selection_*
+falsepositives:
+    - A web-based admin tool that stops database services from the IIS application pool (unusual; review and exclude by command line)
+level: high

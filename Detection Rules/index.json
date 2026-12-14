@@ -1721,6 +1721,30 @@
         "updated":  "2026-11-19"
     },
     {
+        "id":  "adecead4-c193-458b-9914-d2fd1a9e8466",
+        "title":  "Network Traffic With NemesIIS Sorry Ransomware Infrastructure",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_nemesiis_sorry_ransomware_iocs.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1071.001",
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "command-and-control",
+                        "initial-access"
+                    ],
+        "level":  "medium",
+        "status":  "test",
+        "case":  "NemesIIS Sorry ransomware on Exchange (CVE-2026-142748, CVE-2026-105519)",
+        "cves":  [
+                     "CVE-2026-142748",
+                     "CVE-2026-105519"
+                 ],
+        "article":  "https://netsec101.com/?p=874",
+        "updated":  "2026-12-14"
+    },
+    {
         "id":  "5d5efa38-db95-49a5-a684-d8a9dc69827a",
         "title":  "Traffic With 4EverAble2Shell Mining Campaign Infrastructure",
         "domain":  "Network",
@@ -2395,6 +2419,28 @@
         "updated":  "2026-12-03"
     },
     {
+        "id":  "0a83f6bf-cd72-4d27-a9e4-ccb161f1da57",
+        "title":  "Database Service Stopped by IIS Worker or MSBuild Child Process",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_iis_chain_database_service_stop.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1489"
+                   ],
+        "tactics":  [
+                        "impact"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "NemesIIS Sorry ransomware on Exchange (CVE-2026-142748, CVE-2026-105519)",
+        "cves":  [
+                     "CVE-2026-142748",
+                     "CVE-2026-105519"
+                 ],
+        "article":  "https://netsec101.com/?p=874",
+        "updated":  "2026-12-14"
+    },
+    {
         "id":  "e3eec6f7-f19f-4a08-9183-88662766b4c3",
         "title":  "Exchange EEMS M2 OWA CSP Mitigation Removed via PowerShell - CVE-2026-145693",
         "domain":  "Windows",
@@ -2435,6 +2481,30 @@
                  ],
         "article":  "https://netsec101.com/?p=759",
         "updated":  "2026-12-08"
+    },
+    {
+        "id":  "f1d689ab-4606-4e25-9dd7-a8ba343f1e1a",
+        "title":  "IIS Worker Process Spawns MSBuild - NemesIIS Sorry Ransomware Loader",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/proc_creation_win_iis_worker_spawns_msbuild.yml",
+        "logsource":  "windows/process_creation",
+        "attack":  [
+                       "T1127.001",
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "defense-evasion",
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "NemesIIS Sorry ransomware on Exchange (CVE-2026-142748, CVE-2026-105519)",
+        "cves":  [
+                     "CVE-2026-142748",
+                     "CVE-2026-105519"
+                 ],
+        "article":  "https://netsec101.com/?p=874",
+        "updated":  "2026-12-14"
     },
     {
         "id":  "ffd31285-6675-4535-90f7-af9404d20863",
@@ -2545,6 +2615,28 @@
         "updated":  "2026-11-22"
     },
     {
+        "id":  "19dc1d3a-4f2d-4f95-b466-11ddd94257b4",
+        "title":  "Scheduled Task Created or Deleted Under \\Microsoft\\Windows\\DeviceHealth\\ - Sorry Ransomware",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/win_security_scheduled_task_devicehealth_sorry.yml",
+        "logsource":  "windows/security",
+        "attack":  [
+                       "T1053.005"
+                   ],
+        "tactics":  [
+                        "execution"
+                    ],
+        "level":  "medium",
+        "status":  "test",
+        "case":  "NemesIIS Sorry ransomware on Exchange (CVE-2026-142748, CVE-2026-105519)",
+        "cves":  [
+                     "CVE-2026-142748",
+                     "CVE-2026-105519"
+                 ],
+        "article":  "https://netsec101.com/?p=874",
+        "updated":  "2026-12-14"
+    },
+    {
         "id":  "e67003ab-31ae-470e-a18b-b60f16521092",
         "title":  "ScreenConnect Host Client Runs Guest-Pushed File - CVE-2026-84869",
         "domain":  "Windows",
@@ -2631,6 +2723,28 @@
                  ],
         "article":  "https://netsec101.com/?p=689",
         "updated":  "2026-12-06"
+    },
+    {
+        "id":  "e184837a-8443-4d65-9173-3433c7c9ff98",
+        "title":  "Sorry Ransomware File Artifacts - .sorry Extension or MSBuild Temp Files",
+        "domain":  "Windows",
+        "path":  "Detection Rules/Windows/file_event_win_sorry_ransomware_artifacts.yml",
+        "logsource":  "windows/file_event",
+        "attack":  [
+                       "T1486"
+                   ],
+        "tactics":  [
+                        "impact"
+                    ],
+        "level":  "critical",
+        "status":  "test",
+        "case":  "NemesIIS Sorry ransomware on Exchange (CVE-2026-142748, CVE-2026-105519)",
+        "cves":  [
+                     "CVE-2026-142748",
+                     "CVE-2026-105519"
+                 ],
+        "article":  "https://netsec101.com/?p=874",
+        "updated":  "2026-12-14"
     },
     {
         "id":  "dd9e4e19-83ba-4f9f-bcf7-9a8e5ce28346",

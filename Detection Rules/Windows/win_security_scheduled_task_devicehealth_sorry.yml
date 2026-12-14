@@ -1,0 +1,33 @@
+title: Scheduled Task Created or Deleted Under \Microsoft\Windows\DeviceHealth\ - Sorry Ransomware
+id: 19dc1d3a-4f2d-4f95-b466-11ddd94257b4
+status: test
+description: |
+    Detects creation or deletion of a scheduled task whose name starts with \Microsoft\Windows\DeviceHealth\D.
+    Unit 42 lists a task named \Microsoft\Windows\DeviceHealth\D<ID> as an indicator of the Sorry ransomware chain
+    delivered through NemesIIS (CVE-2026-142748); the encryptor deletes the task before encrypting. Unit 42 does not
+    say which events this produces; alerting on 4698 creation as well as 4699 deletion is an inference.
+references:
+    - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+    - https://netsec101.com/?p=874
+author: netsec101.com
+date: 2026-12-14
+tags:
+    - attack.execution
+    - attack.t1053.005
+    - cve.2026-142748
+    - detection.emerging-threats
+logsource:
+    product: windows
+    service: security
+    definition: 'Requirements: Audit Other Object Access Events (Success) enabled so events 4698 and 4699 are written'
+detection:
+    selection_event:
+        EventID:
+            - 4698
+            - 4699
+    selection_task:
+        TaskName|startswith: '\Microsoft\Windows\DeviceHealth\D'
+    condition: all of selection_*
+falsepositives:
+    - A legitimate Windows or OEM task stored under a DeviceHealth folder with a name starting with D; check the task action before closing
+level: medium
