@@ -9,7 +9,7 @@ description: |
 references:
     - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
     - https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7
-    - https://netsec101.com/?p=876
+    - https://netsec101.com/2026/12/15/vite-cve-2026-140097-exploited-havoc-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-14
 tags:

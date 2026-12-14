@@ -8,7 +8,7 @@ description: |
     writing the temporary files is an inference from the encryptor running inside an MSBuild inline task.
 references:
     - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
-    - https://netsec101.com/?p=874
+    - https://netsec101.com/2026/12/15/nemesiis-sorry-ransomware-exchange-cve-2026-105519-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-14
 tags:
