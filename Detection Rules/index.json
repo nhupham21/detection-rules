@@ -1022,6 +1022,52 @@
         "updated":  "2026-11-23"
     },
     {
+        "id":  "1dca6289-60e4-439f-a2c0-6a4b3dc86ce4",
+        "title":  "Mono Process Writes ASP.NET Page or Handler Under ONLYOFFICE Web Root - Possible Web Shell",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/file_event_lnx_onlyoffice_aspx_write.yml",
+        "logsource":  "linux/file_event",
+        "attack":  [
+                       "T1505.003"
+                   ],
+        "tactics":  [
+                        "persistence"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "ONLYOFFICE Workspace ViewState RCE (CVE-2026-142119) and Docker sudo escalation (CVE-2026-142121)",
+        "cves":  [
+                     "CVE-2026-142119",
+                     "CVE-2026-142121"
+                 ],
+        "article":  "https://netsec101.com/?p=968",
+        "updated":  "2026-12-16"
+    },
+    {
+        "id":  "2b3e34a6-79a9-4912-9af7-fd0540b615d1",
+        "title":  "Mono Runtime Spawns Shell or Download Tool - Potential ONLYOFFICE CVE-2026-142119 Exploitation",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_onlyoffice_mono_suspicious_child.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1190",
+                       "T1059.004"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "execution"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "ONLYOFFICE Workspace ViewState RCE (CVE-2026-142119) and Docker sudo escalation (CVE-2026-142121)",
+        "cves":  [
+                     "CVE-2026-142119",
+                     "CVE-2026-142121"
+                 ],
+        "article":  "https://netsec101.com/?p=968",
+        "updated":  "2026-12-16"
+    },
+    {
         "id":  "79dc7647-a4e7-41cc-a26e-a9f45d93af95",
         "title":  "N-central Java Process Spawning Download Tool, Interpreter or Non-stty Shell",
         "domain":  "Linux",
@@ -1108,6 +1154,28 @@
                  ],
         "article":  "https://netsec101.com/?p=242",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "b44bf7d3-6be2-4117-9fd9-b258f9910226",
+        "title":  "ONLYOFFICE Service Account Runs Sudo From an Interactive Shell - CVE-2026-142121 Escalation",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/proc_creation_lnx_onlyoffice_sudo_from_shell.yml",
+        "logsource":  "linux/process_creation",
+        "attack":  [
+                       "T1548.003"
+                   ],
+        "tactics":  [
+                        "privilege-escalation"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "ONLYOFFICE Workspace ViewState RCE (CVE-2026-142119) and Docker sudo escalation (CVE-2026-142121)",
+        "cves":  [
+                     "CVE-2026-142119",
+                     "CVE-2026-142121"
+                 ],
+        "article":  "https://netsec101.com/?p=968",
+        "updated":  "2026-12-16"
     },
     {
         "id":  "f358579a-ccfb-4819-bccf-3754deec45d0",

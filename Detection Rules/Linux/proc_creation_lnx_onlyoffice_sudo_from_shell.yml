@@ -1,0 +1,39 @@
+title: ONLYOFFICE Service Account Runs Sudo From an Interactive Shell - CVE-2026-142121 Escalation
+id: b44bf7d3-6be2-4117-9fd9-b258f9910226
+status: experimental
+description: |
+    Detects sudo started by the ONLYOFFICE service account where the parent is a Unix shell. CVE-2026-142121 gives that
+    account excessive passwordless sudo rights in Docker deployments of ONLYOFFICE Workspace 12.8.0 and earlier, so an
+    attacker who gained code execution as the service account (for example through CVE-2026-142119) can reach root in the
+    container. The application's own service restarts are not expected to come from a shell; that expectation is netsec101's
+    inference. PLACEHOLDER: %onlyoffice_service_account% must be set to your install's service account name or UID
+    (the CVE record calls it "the onlyoffice service account"; check what your sensor logs).
+references:
+    - https://www.cve.org/CVERecord?id=CVE-2026-142121
+    - https://www.cve.org/CVERecord?id=CVE-2026-142119
+    - https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9
+    - https://netsec101.com/?p=968
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.003
+    - cve.2026-142121
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_sudo:
+        Image|endswith: '/sudo'
+        User|expand: '%onlyoffice_service_account%'
+    selection_parent:
+        ParentImage|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+    condition: all of selection_*
+falsepositives:
+    - Administrators who switch to the service account and use sudo by hand during maintenance
+    - Vendor maintenance scripts run as the service account that call sudo through a shell (check the parent command line)
+level: medium

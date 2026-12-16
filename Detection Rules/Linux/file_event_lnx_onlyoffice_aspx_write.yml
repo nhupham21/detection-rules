@@ -1,0 +1,42 @@
+title: Mono Process Writes ASP.NET Page or Handler Under ONLYOFFICE Web Root - Possible Web Shell
+id: 1dca6289-60e4-439f-a2c0-6a4b3dc86ce4
+status: experimental
+description: |
+    Detects the Mono runtime creating an .aspx, .ashx, .asmx or .asax file under the ONLYOFFICE web root. After code
+    execution as the ONLYOFFICE service account (CVE-2026-142119), dropping a web shell is a common way to keep access.
+    No public report describes web shells in this campaign; the rule is inferred from post-exploitation habits.
+    PLACEHOLDER: %onlyoffice_web_root% must be set to your install's web root as a wildcard pattern (for example
+    '/your/web/root/*'). The web root is unconfirmed; ONLYOFFICE's Docker README (seen via a search summary) puts data
+    under /var/www/onlyoffice/Data.
+references:
+    - https://www.cve.org/CVERecord?id=CVE-2026-142119
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119
+    - https://netsec101.com/?p=968
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - cve.2026-142119
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection_image:
+        Image|endswith:
+            - '/mono'
+            - '/mono-sgen'
+    selection_path:
+        TargetFilename|expand: '%onlyoffice_web_root%'
+    selection_ext:
+        TargetFilename|endswith:
+            - '.aspx'
+            - '.ashx'
+            - '.asmx'
+            - '.asax'
+    condition: all of selection_*
+falsepositives:
+    - ONLYOFFICE upgrades or module installs that write new pages (correlate with change windows and package manager activity)
+    - ASP.NET compilation of temporary files, if your build of Mono writes them under the web root
+level: medium

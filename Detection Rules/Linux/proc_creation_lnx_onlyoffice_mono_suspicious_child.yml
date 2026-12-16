@@ -1,0 +1,47 @@
+title: Mono Runtime Spawns Shell or Download Tool - Potential ONLYOFFICE CVE-2026-142119 Exploitation
+id: 2b3e34a6-79a9-4912-9af7-fd0540b615d1
+status: experimental
+description: |
+    Detects the Mono runtime launching a Unix shell, a download tool or a script interpreter. CVE-2026-142119 lets an
+    unauthenticated attacker run commands as the ONLYOFFICE service account through unsigned ViewState on Linux/Mono
+    deployments of ONLYOFFICE Workspace 12.8.0 and earlier. The CVE record, NVD and KEV list no IOCs, and the Barricade
+    advisory linked from the CVE record could not be read; this rule is inferred from the bug class,
+    where deserialized ViewState executes inside the Mono process and commands appear as its children.
+references:
+    - https://www.cve.org/CVERecord?id=CVE-2026-142119
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119
+    - https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9
+    - https://netsec101.com/?p=968
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.execution
+    - attack.t1059.004
+    - cve.2026-142119
+    - detection.emerging-threats
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/mono'
+            - '/mono-sgen'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+            - '/python3'
+            - '/perl'
+            - '/base64'
+    condition: all of selection_*
+falsepositives:
+    - ONLYOFFICE or other Mono applications that call shell scripts for maintenance tasks (baseline parent command lines on each host before alerting)
+level: medium
