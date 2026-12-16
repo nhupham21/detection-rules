@@ -1,0 +1,31 @@
+title: HTTP Request to zz9911 Collector Paths on deutz-diagnose.de
+id: 325d5f2b-f5cb-4f16-8614-7ffb93baa02a
+status: test
+description: |
+    Detects proxy-logged requests to the /zz9911b/ paths (c.php collector, b.php beacon, p.ps1 and g.php
+    downloaders) on deutz-diagnose.de, the breached SerDia update host. Microsoft warns that the domain also
+    serves legitimate updates, so this rule keys on the malicious path, not the domain alone. The T1105 tag for
+    the downloader paths is netsec101's own mapping, not Microsoft's.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+    - https://netsec101.com/?p=965
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.exfiltration
+    - attack.t1048.002
+    - attack.command-and-control
+    - attack.t1105
+    - detection.emerging-threats
+logsource:
+    category: proxy
+detection:
+    selection_host:
+        cs-host|endswith: 'deutz-diagnose.de'
+    selection_path:
+        c-uri|contains: '/zz9911b/'
+    condition: all of selection_*
+falsepositives:
+    - Security staff or sandboxes requesting the IOC URLs on purpose
+level: critical

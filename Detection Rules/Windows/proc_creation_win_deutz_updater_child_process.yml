@@ -1,0 +1,37 @@
+title: DEUTZ SerDia Updater Spawns Script Host, Shell or Rundll32 - Hunting
+id: 3c9720ee-3897-4d99-a271-d847ec883e4f
+status: experimental
+description: |
+    Hunts for DeutzUpdateTool.exe launching wscript, cscript, PowerShell, cmd or rundll32. Microsoft recommends
+    monitoring updater child processes after the December 2026 SerDia supply-chain attack. The published chain ran
+    the payloads at user sign-in through Explorer, so this rule is my inference for variants that execute directly
+    from the updater; baseline what the updater normally launches before alerting on it.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - https://netsec101.com/?p=965
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - attack.execution
+    - attack.t1059
+    - detection.threat-hunting
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith: '\DeutzUpdateTool.exe'
+    selection_child:
+        Image|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\rundll32.exe'
+    condition: all of selection_*
+falsepositives:
+    - Installer or self-update steps of the legitimate tool that call cmd.exe or PowerShell (not documented publicly; baseline first)
+level: low

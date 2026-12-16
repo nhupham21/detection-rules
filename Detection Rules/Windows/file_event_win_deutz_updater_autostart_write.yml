@@ -1,0 +1,34 @@
+title: DEUTZ SerDia Updater Writes File to Startup or GPO Startup Script Folder
+id: d04e50cd-0aa7-405f-9f14-f993267903b4
+status: test
+description: |
+    Detects DeutzUpdateTool.exe (the DEUTZ SerDia updater, installed under a Sontheim folder) writing a file into the
+    all-users Startup folder or the machine Group Policy startup-script folder. Microsoft says the first beacons were
+    installed by the official updater and calls the update script the likely compromised path, but could not confirm
+    it was modified; matching on Image=DeutzUpdateTool.exe relies on that assessment. An engine-diagnostic updater is
+    not expected to create autostart entries (netsec101 reasoning, not a vendor statement).
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+    - https://netsec101.com/?p=965
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection_image:
+        Image|endswith: '\DeutzUpdateTool.exe'
+    selection_target:
+        TargetFilename|contains:
+            - '\Start Menu\Programs\Startup\'
+            - '\GroupPolicy\Machine\Scripts\Startup\'
+    condition: all of selection_*
+falsepositives:
+    - None expected from the updater itself; verify any hit against a vendor statement before closing it
+level: high

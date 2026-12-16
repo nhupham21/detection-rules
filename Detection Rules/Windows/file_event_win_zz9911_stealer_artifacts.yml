@@ -1,0 +1,34 @@
+title: zz9911 Credential Stealer File Artifacts - DEUTZ SerDia Supply-Chain Attack
+id: 9e7f0e5b-40d1-4a5a-8b04-9c1146a265bb
+status: test
+description: |
+    Detects files created in the staging folder C:\ProgramData\zz9911probe\, zz9911-named files in the
+    all-users Startup folder, or the zz9911gpo.vbs script in the GPO startup path. Microsoft and Field Effect
+    published these locations for the credential stealer delivered through the compromised DEUTZ SerDia
+    updater in December 2026.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+    - https://netsec101.com/?p=965
+author: netsec101.com
+date: 2026-12-16
+tags:
+    - attack.persistence
+    - attack.t1547.001
+    - attack.collection
+    - attack.t1005
+    - detection.emerging-threats
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection_staging:
+        TargetFilename|contains: '\ProgramData\zz9911probe\'
+    selection_startup:
+        TargetFilename|contains: '\Start Menu\Programs\Startup\zz9911'
+    selection_gpo:
+        TargetFilename|endswith: '\GroupPolicy\Machine\Scripts\Startup\zz9911gpo.vbs'
+    condition: 1 of selection_*
+falsepositives:
+    - Incident responders copying samples into the same paths on a lab machine
+level: critical
