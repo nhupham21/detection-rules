@@ -1,0 +1,29 @@
+title: PAN-OS Firewall Enters Maintenance Mode - Possible CVE-2026-0342 Denial of Service
+id: d1ea3def-1d71-437f-becc-d14a710b9e30
+status: experimental
+description: |
+    Detects PAN-OS system log entries that mention maintenance mode. Palo Alto Networks says repeated attempts to
+    trigger CVE-2026-0342 cause the firewall to reboot and enter maintenance mode. The exact system log text is not
+    published in the advisory, so this keyword rule is inferred: confirm the wording on your PAN-OS version and narrow
+    the match if needed.
+references:
+    - https://security.paloaltonetworks.com/CVE-2026-0342
+    - https://netsec101.com/2026/12/17/pan-os-cve-2026-0342-saml-hotfixes-complete-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.impact
+    - attack.t1499.004
+    - cve.2026-0342
+    - detection.emerging-threats
+logsource:
+    product: paloalto
+    service: system
+detection:
+    keywords:
+        - 'maintenance mode'
+    condition: keywords
+falsepositives:
+    - Planned maintenance-mode boots by administrators (recovery, factory reset, disk checks)
+    - Other crashes that end in maintenance mode, such as earlier PAN-OS denial-of-service bugs
+level: medium

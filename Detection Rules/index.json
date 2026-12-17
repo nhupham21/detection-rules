@@ -1941,6 +1941,71 @@
         "updated":  "2026-12-14"
     },
     {
+        "id":  "2e17face-31c1-4e9b-884c-4a2894192a5a",
+        "title":  "PAN-OS Firewall Addresses Connect to Unexpected Internal Services - Possible CVE-2026-0342 SSRF",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_paloalto_self_originated_internal_requests.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1046"
+                   ],
+        "tactics":  [
+                        "discovery"
+                    ],
+        "level":  "low",
+        "status":  "experimental",
+        "case":  "PAN-OS SAML improper signature validation (CVE-2026-0342)",
+        "cves":  [
+                     "CVE-2026-0342"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/pan-os-cve-2026-0342-saml-hotfixes-complete-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
+        "id":  "d1ea3def-1d71-437f-becc-d14a710b9e30",
+        "title":  "PAN-OS Firewall Enters Maintenance Mode - Possible CVE-2026-0342 Denial of Service",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_paloalto_system_maintenance_mode.yml",
+        "logsource":  "paloalto/system",
+        "attack":  [
+                       "T1499.004"
+                   ],
+        "tactics":  [
+                        "impact"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "PAN-OS SAML improper signature validation (CVE-2026-0342)",
+        "cves":  [
+                     "CVE-2026-0342"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/pan-os-cve-2026-0342-saml-hotfixes-complete-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
+        "id":  "9c0e584c-f7a0-40bb-ac15-6adcf81ae6ba",
+        "title":  "PAN-OS Threat Prevention Signature for CVE-2026-0342 SAML Exploit Attempt",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_paloalto_threat_cve_2026_0342_saml_signatures.yml",
+        "logsource":  "paloalto/threat",
+        "attack":  [
+                       "T1190",
+                       "T1499.004"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "impact"
+                    ],
+        "level":  "high",
+        "status":  "test",
+        "case":  "PAN-OS SAML improper signature validation (CVE-2026-0342)",
+        "cves":  [
+                     "CVE-2026-0342"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/pan-os-cve-2026-0342-saml-hotfixes-complete-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
         "id":  "5d5efa38-db95-49a5-a684-d8a9dc69827a",
         "title":  "Traffic With 4EverAble2Shell Mining Campaign Infrastructure",
         "domain":  "Network",

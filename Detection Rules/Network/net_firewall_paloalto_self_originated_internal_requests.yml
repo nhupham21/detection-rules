@@ -1,0 +1,41 @@
+title: PAN-OS Firewall Addresses Connect to Unexpected Internal Services - Possible CVE-2026-0342 SSRF
+id: 2e17face-31c1-4e9b-884c-4a2894192a5a
+status: experimental
+description: |
+    Hunting rule for connections that originate from a Palo Alto Networks firewall's own management or interface
+    addresses toward internal hosts that the firewall does not normally talk to. CVE-2026-0342 lets an unauthenticated
+    attacker make the firewall send requests to internal services, and SecurityWeek relays advice to review connections
+    from the firewall to internal systems. In my experience firewall-originated management-plane traffic is often not in
+    the firewall's own traffic log, so feed this from an upstream firewall, NetFlow or the switch in front of the
+    management port.
+    All addresses are placeholders.
+references:
+    - https://security.paloaltonetworks.com/CVE-2026-0342
+    - https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/
+    - https://netsec101.com/2026/12/17/pan-os-cve-2026-0342-saml-hotfixes-complete-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.discovery
+    - attack.t1046
+    - cve.2026-0342
+    - detection.threat-hunting
+logsource:
+    category: firewall
+detection:
+    selection_source:
+        src_ip|cidr:
+            - '192.0.2.1/32'      # placeholder: firewall management and interface addresses
+    selection_internal:
+        dst_ip|cidr:
+            - '10.0.0.0/8'
+            - '172.16.0.0/12'
+            - '192.168.0.0/16'
+    filter_main_known_services:
+        dst_ip|cidr:
+            - '10.10.0.0/28'      # placeholder: Panorama, DNS, NTP, syslog, LDAP/RADIUS, IdP, User-ID agents
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - Legitimate services missing from the filter (User-ID agents, log collectors, authentication servers)
+    - GlobalProtect or dataplane traffic if the source list includes dataplane addresses that also forward user traffic
+level: low
