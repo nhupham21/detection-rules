@@ -1,0 +1,91 @@
+title: SAP NetWeaver SAML2 Service Provider Metadata Request
+id: 41a59ff2-acb9-4b4b-a103-a1cc1b29346f
+name: sap_saml2_sp_metadata_request
+status: experimental
+description: |
+    Base rule for the correlation below. Matches a GET request for the SAML2 service provider metadata of an
+    SAP NetWeaver AS ABAP client, which can be read without authentication.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://redrays.io/blog/sap-note-3849308-saml2-authentication-bypass-cve-2026-120017/
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - cve.2026-120017
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-method: 'GET'
+        cs-uri-stem|contains: '/sap/saml2/sp/metadata'
+    condition: selection
+falsepositives:
+    - Identity provider or federation tooling that refreshes SP metadata on a schedule
+level: low
+---
+title: SAP NetWeaver SAML2 Endpoint POST Request
+id: 4a9cdc83-4886-4e38-b16b-6c394f3f762a
+name: sap_saml2_endpoint_post
+status: experimental
+description: |
+    Base rule for the correlation below. Matches a POST request to a path under /sap/saml2/ on an SAP NetWeaver
+    AS ABAP system, where browsers deliver SAML responses to the service provider.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://skycloak.io/blog/sap-netweaver-cve-2026-120017-saml-authentication-bypass/
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-120017
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-method: 'POST'
+        cs-uri-stem|startswith: '/sap/saml2/'
+    condition: selection
+falsepositives:
+    - Every legitimate SAML SSO logon produces one of these; this base rule is not meant to alert on its own
+level: low
+---
+title: SAP SAML2 Metadata Read Then SAML POST From Same Source - Potential CVE-2026-120017 Exploitation
+id: 9eea0169-89bf-41e1-be46-9032dfa27a11
+status: experimental
+description: |
+    Detects a client that reads SAP NetWeaver SAML2 service provider metadata and then posts to a SAML2 endpoint
+    within five minutes. Onapsis reported (via SecurityWeek) that automated CVE-2026-120017 attacks queried SAML
+    metadata, requested the Fiori launchpad and submitted forged, unsigned SAML responses in quick succession.
+    In my assessment browsers on a normal SSO logon do not fetch SP metadata, so the sequence from one IP is unusual.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://nvd.nist.gov/vuln/detail/CVE-2026-120017
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.credential-access
+    - attack.t1606.002
+    - cve.2026-120017
+    - detection.emerging-threats
+correlation:
+    type: temporal_ordered
+    rules:
+        - sap_saml2_sp_metadata_request
+        - sap_saml2_endpoint_post
+    group-by:
+        - c-ip
+    timespan: 5m
+falsepositives:
+    - Administrators testing SAML configuration from one workstation (metadata download, then a test logon)
+    - Shared egress IPs (proxies, NAT) that mix an IdP metadata refresh with user logons
+level: high

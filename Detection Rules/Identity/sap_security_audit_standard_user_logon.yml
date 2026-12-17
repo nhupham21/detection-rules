@@ -1,0 +1,35 @@
+title: Successful SAP Logon as Standard User SAP* or DDIC - Potential CVE-2026-120017 Impersonation
+id: 69c36458-31c3-4df0-aac5-eaace9e01814
+status: experimental
+description: |
+    Detects Security Audit Log message AU1 (taken here to mean a successful logon; not verified against SAP
+    documentation, check your SAL message list) for the standard users SAP* or DDIC. Onapsis reported
+    (via SecurityWeek) that forged, unsigned SAML responses in CVE-2026-120017 attacks named these privileged
+    standard accounts. Neither account should normally log on through a browser session on a production client.
+    Field names depend on how your SIEM parses the SAP Security Audit Log; map MessageID and User accordingly.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://redrays.io/blog/sap-note-3849308-saml2-authentication-bypass-cve-2026-120017/
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1078.001
+    - cve.2026-120017
+    - detection.emerging-threats
+logsource:
+    product: sap
+    service: security_audit_log
+detection:
+    selection_logon:
+        MessageID: 'AU1'
+    selection_user:
+        User:
+            - 'SAP\*'
+            - 'DDIC'
+    condition: all of selection_*
+falsepositives:
+    - Planned emergency or upgrade work using DDIC or SAP* (check against change tickets)
+    - Background jobs or transports that run as DDIC, if your environment still uses it that way
+level: high

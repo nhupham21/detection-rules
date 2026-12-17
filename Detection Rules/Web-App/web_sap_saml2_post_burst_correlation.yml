@@ -1,0 +1,60 @@
+title: SAP NetWeaver SAML2 POST Request (Burst Base)
+id: aeb70f00-f7de-4df8-8109-3ce354dc0f42
+name: sap_saml2_post_for_burst
+status: experimental
+description: |
+    Base rule for the burst correlation below. Matches a POST request to a path under /sap/saml2/ on an SAP
+    NetWeaver AS ABAP system.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-120017
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-method: 'POST'
+        cs-uri-stem|startswith: '/sap/saml2/'
+    condition: selection
+falsepositives:
+    - Every legitimate SAML SSO logon produces one of these; this base rule is not meant to alert on its own
+level: low
+---
+title: Burst of SAML2 POST Requests to SAP NetWeaver From One IP - Potential CVE-2026-120017 Exploitation
+id: 3ccef8ba-5e5c-46c5-bc36-161d11e2cf0e
+status: experimental
+description: |
+    Detects 20 or more POST requests to SAP NetWeaver SAML2 endpoints from one client IP within one minute. Onapsis
+    listed bursts of SAML POST requests as a sign of automated CVE-2026-120017 attempts (reported by SecurityWeek).
+    A person logging in posts one SAML response per logon; the threshold is a starting point to tune.
+references:
+    - https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/
+    - https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.credential-access
+    - attack.t1606.002
+    - cve.2026-120017
+    - detection.emerging-threats
+correlation:
+    type: event_count
+    rules:
+        - sap_saml2_post_for_burst
+    group-by:
+        - c-ip
+    timespan: 1m
+    condition:
+        gte: 20
+falsepositives:
+    - Corporate proxies or NAT gateways where many users share one egress IP during a morning logon peak
+    - Load tests of the SSO flow
+level: medium

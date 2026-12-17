@@ -671,6 +671,27 @@
         "updated":  "2026-11-22"
     },
     {
+        "id":  "69c36458-31c3-4df0-aac5-eaace9e01814",
+        "title":  "Successful SAP Logon as Standard User SAP* or DDIC - Potential CVE-2026-120017 Impersonation",
+        "domain":  "Identity",
+        "path":  "Detection Rules/Identity/sap_security_audit_standard_user_logon.yml",
+        "logsource":  "sap/security_audit_log",
+        "attack":  [
+                       "T1078.001"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "SAP NetWeaver SAML2 authentication bypass (CVE-2026-120017)",
+        "cves":  [
+                     "CVE-2026-120017"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
         "id":  "3f27fc62-3ea2-4c99-911c-4386ebb234fc",
         "title":  "Successful SSH Login to VMware ESXi as vpxuser",
         "domain":  "Identity",
@@ -1991,6 +2012,29 @@
         "updated":  "2026-11-28"
     },
     {
+        "id":  "3ccef8ba-5e5c-46c5-bc36-161d11e2cf0e",
+        "title":  "Burst of SAML2 POST Requests to SAP NetWeaver From One IP - Potential CVE-2026-120017 Exploitation",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_sap_saml2_post_burst_correlation.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190",
+                       "T1606.002"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "credential-access"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "SAP NetWeaver SAML2 authentication bypass (CVE-2026-120017)",
+        "cves":  [
+                     "CVE-2026-120017"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
         "id":  "efe4f9f7-cadc-41a8-b8f0-d7fd9ad6127f",
         "title":  "Cacti Profile Update Followed by Graph Preview and Realtime Graph - Possible 4HTTP2SHELL Chain",
         "domain":  "Web/App",
@@ -2380,6 +2424,29 @@
                  ],
         "article":  "https://netsec101.com/2026/11/22/artex-agentic-ai-pentest-framework-sigma-detection-rules/",
         "updated":  "2026-11-22"
+    },
+    {
+        "id":  "9eea0169-89bf-41e1-be46-9032dfa27a11",
+        "title":  "SAP SAML2 Metadata Read Then SAML POST From Same Source - Potential CVE-2026-120017 Exploitation",
+        "domain":  "Web/App",
+        "path":  "Detection Rules/Web-App/web_sap_saml2_metadata_then_post_correlation.yml",
+        "logsource":  "webserver",
+        "attack":  [
+                       "T1190",
+                       "T1606.002"
+                   ],
+        "tactics":  [
+                        "initial-access",
+                        "credential-access"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "SAP NetWeaver SAML2 authentication bypass (CVE-2026-120017)",
+        "cves":  [
+                     "CVE-2026-120017"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/sap-netweaver-cve-2026-120017-saml2-auth-bypass-exploited-sigma-detection-rules/",
+        "updated":  "2026-12-17"
     },
     {
         "id":  "ec7bc0ea-16eb-4a06-9571-437e3d2859ec",
