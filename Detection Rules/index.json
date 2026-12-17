@@ -649,6 +649,27 @@
         "updated":  "2026-12-08"
     },
     {
+        "id":  "dea45587-6880-44fa-a01f-399be66ea9c5",
+        "title":  "Account Stored on FortiWeb Logs On From Another Host - Potential Stolen Config Credentials",
+        "domain":  "Identity",
+        "path":  "Detection Rules/Identity/win_security_fortiweb_stored_account_logon_from_other_host.yml",
+        "logsource":  "windows/security",
+        "attack":  [
+                       "T1078.002"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "FortiWeb GUI path traversal (CVE-2026-142383) and post-exploitation",
+        "cves":  [
+                     "CVE-2026-142383"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
         "id":  "f0ade3d8-3877-4830-83f2-6d97006ca11c",
         "title":  "Entra ID Directory Role Assigned to a Service Principal by an Application",
         "domain":  "Identity",
@@ -1763,6 +1784,48 @@
                  ],
         "article":  "https://netsec101.com/?p=412",
         "updated":  "2026-11-22"
+    },
+    {
+        "id":  "57b48feb-2c13-4ab1-ba01-664e4c3b84cb",
+        "title":  "FortiWeb Admin GUI Reached From Outside Admin Networks - Potential CVE-2026-142383 Exploitation",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_fortiweb_mgmt_access_untrusted_source.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1190"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "FortiWeb GUI path traversal (CVE-2026-142383) and post-exploitation",
+        "cves":  [
+                     "CVE-2026-142383"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/",
+        "updated":  "2026-12-17"
+    },
+    {
+        "id":  "0de12a27-461f-4c24-9b18-9f28e049765f",
+        "title":  "FortiWeb Connects to Internal Host Outside Its Server Pools - Potential CVE-2026-142383 Pivot",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_fortiweb_connection_to_internal_non_pool.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1090.001"
+                   ],
+        "tactics":  [
+                        "command-and-control"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "FortiWeb GUI path traversal (CVE-2026-142383) and post-exploitation",
+        "cves":  [
+                     "CVE-2026-142383"
+                 ],
+        "article":  "https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/",
+        "updated":  "2026-12-17"
     },
     {
         "id":  "7bd3de21-4aff-4be3-b42d-2244ebbee66c",

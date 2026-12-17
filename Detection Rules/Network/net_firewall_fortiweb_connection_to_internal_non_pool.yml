@@ -1,0 +1,42 @@
+title: FortiWeb Connects to Internal Host Outside Its Server Pools - Potential CVE-2026-142383 Pivot
+id: 0de12a27-461f-4c24-9b18-9f28e049765f
+status: experimental
+description: |
+    Detects connections from a FortiWeb appliance to internal addresses that are not in its configured back-end server
+    pools. In a CVE-2026-142383 intrusion observed by Lava (via SecurityWeek), the attacker reconfigured FortiWeb to
+    redirect public website traffic to internal servers and then attacked an internal server within two and a half
+    hours. A WAF should only talk to its back ends and a short list of services; anything else is worth a look.
+    All addresses are placeholders to replace with your own.
+references:
+    - https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/
+    - https://fortiguard.fortinet.com/psirt/FG-IR-26-280
+    - https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.command-and-control
+    - attack.t1090.001
+    - cve.2026-142383
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection_source:
+        src_ip|cidr:
+            - '192.0.2.10/32'    # placeholder: FortiWeb data and management addresses
+    selection_internal:
+        dst_ip|cidr:
+            - '10.0.0.0/8'
+            - '172.16.0.0/12'
+            - '192.168.0.0/16'
+    filter_main_server_pools:
+        dst_ip|cidr:
+            - '10.20.30.0/24'    # placeholder: back-end server pools configured on FortiWeb
+    filter_main_infrastructure:
+        dst_ip|cidr:
+            - '10.10.0.53/32'    # placeholder: DNS, NTP, syslog, LDAP, FortiGuard proxy and similar
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - New back-end servers added to a FortiWeb server pool before the filter list is updated
+    - Health checks or authentication servers missing from the infrastructure filter
+level: medium

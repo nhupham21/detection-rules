@@ -1,0 +1,36 @@
+title: Account Stored on FortiWeb Logs On From Another Host - Potential Stolen Config Credentials
+id: dea45587-6880-44fa-a01f-399be66ea9c5
+status: experimental
+description: |
+    Detects a successful Windows logon by an account whose credentials are stored in the FortiWeb configuration
+    (for example an LDAP bind or back-end authentication account) from any address other than the FortiWeb
+    appliance. Lava reported (via SecurityWeek) that a CVE-2026-142383 attacker downloaded the FortiWeb configuration,
+    which held credentials for other systems, and used stolen credentials to sign in to an internal application.
+    Account names and addresses are placeholders.
+references:
+    - https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/
+    - https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1078.002
+    - cve.2026-142383
+    - detection.emerging-threats
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_logon:
+        EventID: 4624
+    selection_account:
+        TargetUserName:
+            - 'svc_fortiweb_ldap'   # placeholder: accounts whose passwords are stored on FortiWeb
+    filter_main_fortiweb:
+        IpAddress:
+            - '192.0.2.10'          # placeholder: FortiWeb appliance address(es)
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - The same service account reused by other systems (a reason to give FortiWeb its own account)
+    - Administrators testing the account from a workstation
+level: high

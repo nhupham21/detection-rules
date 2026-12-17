@@ -1,0 +1,41 @@
+title: FortiWeb Admin GUI Reached From Outside Admin Networks - Potential CVE-2026-142383 Exploitation
+id: 57b48feb-2c13-4ab1-ba01-664e4c3b84cb
+status: experimental
+description: |
+    Detects allowed connections to the FortiWeb administrative GUI from source addresses outside the networks your
+    administrators use. CVE-2026-142383 is an unauthenticated path traversal in the FortiWeb GUI that lets an attacker
+    act as an administrator; Lava's honeypot saw exploitation attempts from seven sources within two days.
+    The IP ranges and port below are placeholders: set them to your FortiWeb management addresses, admin port and
+    admin networks before use.
+references:
+    - https://fortiguard.fortinet.com/psirt/FG-IR-26-280
+    - https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/
+    - https://netsec101.com/2026/12/17/fortiweb-cve-2026-142383-exploited-admin-tls-keys-sigma-detection-rules/
+author: netsec101.com
+date: 2026-12-17
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2026-142383
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection_target:
+        dst_ip|cidr:
+            - '192.0.2.10/32'    # placeholder: FortiWeb management address(es)
+        dst_port:
+            - 443                # placeholder: FortiWeb admin HTTPS port
+            - 8443
+    selection_allowed:
+        action:
+            - 'allow'
+            - 'accept'
+    filter_main_admin_networks:
+        src_ip|cidr:
+            - '10.10.50.0/24'    # placeholder: admin jump hosts / management VLAN
+    condition: all of selection_* and not 1 of filter_main_*
+falsepositives:
+    - FortiManager, monitoring or backup systems that poll the FortiWeb GUI or API (add them to the filter)
+    - Deployments where the admin GUI shares an address and port with protected websites (scope the rule to the management interface address)
+level: medium
