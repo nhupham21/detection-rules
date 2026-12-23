@@ -8,7 +8,7 @@ description: |
 references:
     - https://github.com/milvus-io/pymilvus/issues/4037
     - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
-    - https://netsec101.com/?p=1227
+    - https://netsec101.com/2026/12/24/pymilvus-3-0-6-release-pipeline-hijack/
 author: netsec101.com
 date: 2026-12-24
 tags:

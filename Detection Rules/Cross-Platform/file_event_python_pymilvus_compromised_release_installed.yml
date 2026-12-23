@@ -9,7 +9,7 @@ references:
     - https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7
     - https://github.com/milvus-io/pymilvus/issues/4037
     - https://packaging.python.org/en/latest/specifications/recording-installed-packages/
-    - https://netsec101.com/?p=1227
+    - https://netsec101.com/2026/12/24/pymilvus-3-0-6-release-pipeline-hijack/
 author: netsec101.com
 date: 2026-12-24
 tags:
