@@ -1,0 +1,32 @@
+title: GitHub Release Workflow Run Started by an Unexpected Account
+id: 465974e9-3378-404f-945d-de592177bbe1
+status: experimental
+description: |
+    Detects workflow runs triggered by a GitHub release when the actor is not on your list of release accounts.
+    In the pymilvus case a merge bot that had created none of the previous 24 releases created v3.0.6, and the
+    release event alone was enough to publish to PyPI. Replace the placeholder in the filter before use.
+references:
+    - https://github.com/milvus-io/pymilvus/issues/4037
+    - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+    - https://netsec101.com/?p=1227
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - attack.t1078.004
+logsource:
+    product: github
+    service: audit
+    definition: 'Requirements: GitHub audit log collected via streaming, the REST API or an export; workflow run events are not shown in the web interface'
+detection:
+    selection:
+        action: 'workflows.created_workflow_run'
+        event: 'release'
+    filter_main_release_accounts:
+        actor:
+            - 'replace-with-your-release-account'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - A new maintainer or a renamed release account that is not on the list yet
+level: medium

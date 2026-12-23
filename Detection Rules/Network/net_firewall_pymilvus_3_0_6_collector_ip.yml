@@ -1,0 +1,27 @@
+title: Outbound Connection to the PyMilvus 3.0.6 Credential Stealer Collector
+id: 34aec9b7-fdc8-472a-af00-cc5c183509f8
+status: experimental
+description: |
+    Detects connections to 131.162.125.176, the address hardcoded in the credential stealer shipped in
+    pymilvus 3.0.6 (PyPI) and 3.1.0rc122 (TestPyPI) on December 22, 2026. The published code fails before it
+    sends anything, so a hit suggests a repaired or different payload and should be handled as a compromise.
+references:
+    - https://github.com/milvus-io/pymilvus/issues/4037
+    - https://research.jfrog.com/post/pymilvus-pypi-compromise/
+    - https://netsec101.com/?p=1227
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.exfiltration
+    - attack.t1048.003
+    - detection.emerging-threats
+logsource:
+    category: firewall
+detection:
+    selection:
+        dst_ip: '131.162.125.176'
+    condition: selection
+falsepositives:
+    - Analysts or sandboxes visiting the address on purpose
+    - The address being reassigned to another customer later on
+level: high

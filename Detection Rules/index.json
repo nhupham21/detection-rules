@@ -539,6 +539,28 @@
         "updated":  "2026-12-08"
     },
     {
+        "id":  "465974e9-3378-404f-945d-de592177bbe1",
+        "title":  "GitHub Release Workflow Run Started by an Unexpected Account",
+        "domain":  "Cloud-SaaS",
+        "path":  "Detection Rules/Cloud/SaaS/github_audit_release_workflow_run_by_unexpected_account.yml",
+        "logsource":  "github/audit",
+        "attack":  [
+                       "T1195.002",
+                       "T1078.004"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "PyMilvus 3.0.6 release pipeline hijack (December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=1227",
+        "updated":  "2026-12-24"
+    },
+    {
         "id":  "1550313d-5018-4c24-8e89-72ca663dd413",
         "title":  "Single GitHub Access Token Clones Many Distinct Repositories Within One Hour",
         "domain":  "Cloud-SaaS",
@@ -560,6 +582,27 @@
                  ],
         "article":  "https://netsec101.com/?p=632",
         "updated":  "2026-12-01"
+    },
+    {
+        "id":  "f57f97cb-1df1-4dfc-8f1e-5f9efb1d0f77",
+        "title":  "Compromised PyMilvus Release Written to Disk",
+        "domain":  "Cross-Platform",
+        "path":  "Detection Rules/Cross-Platform/file_event_python_pymilvus_compromised_release_installed.yml",
+        "logsource":  "file_event",
+        "attack":  [
+                       "T1195.002"
+                   ],
+        "tactics":  [
+                        "initial-access"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "PyMilvus 3.0.6 release pipeline hijack (December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=1227",
+        "updated":  "2026-12-24"
     },
     {
         "id":  "6d8a889e-1a29-4c85-997f-2504dec3eed4",
@@ -1196,6 +1239,27 @@
                  ],
         "article":  "https://netsec101.com/?p=242",
         "updated":  "2026-11-16"
+    },
+    {
+        "id":  "af2f763f-4bd2-4096-8fae-ae602e2a1d37",
+        "title":  "One Python Process Reads Three or More Credential Stores Within a Minute",
+        "domain":  "Linux",
+        "path":  "Detection Rules/Linux/lnx_auditd_python_reads_multiple_credential_stores_correlation.yml",
+        "logsource":  "linux/auditd (correlation)",
+        "attack":  [
+                       "T1552.001"
+                   ],
+        "tactics":  [
+                        "credential-access"
+                    ],
+        "level":  "medium",
+        "status":  "experimental",
+        "case":  "PyMilvus 3.0.6 release pipeline hijack (December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=1227",
+        "updated":  "2026-12-24"
     },
     {
         "id":  "b44bf7d3-6be2-4117-9fd9-b258f9910226",
@@ -1939,6 +2003,27 @@
                  ],
         "article":  "https://netsec101.com/2026/12/15/nemesiis-sorry-ransomware-exchange-cve-2026-105519-sigma-detection-rules/",
         "updated":  "2026-12-14"
+    },
+    {
+        "id":  "34aec9b7-fdc8-472a-af00-cc5c183509f8",
+        "title":  "Outbound Connection to the PyMilvus 3.0.6 Credential Stealer Collector",
+        "domain":  "Network",
+        "path":  "Detection Rules/Network/net_firewall_pymilvus_3_0_6_collector_ip.yml",
+        "logsource":  "firewall",
+        "attack":  [
+                       "T1048.003"
+                   ],
+        "tactics":  [
+                        "exfiltration"
+                    ],
+        "level":  "high",
+        "status":  "experimental",
+        "case":  "PyMilvus 3.0.6 release pipeline hijack (December 2026)",
+        "cves":  [
+
+                 ],
+        "article":  "https://netsec101.com/?p=1227",
+        "updated":  "2026-12-24"
     },
     {
         "id":  "2e17face-31c1-4e9b-884c-4a2894192a5a",

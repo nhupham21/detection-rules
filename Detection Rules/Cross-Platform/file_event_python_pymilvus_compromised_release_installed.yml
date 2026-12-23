@@ -1,0 +1,33 @@
+title: Compromised PyMilvus Release Written to Disk
+id: f57f97cb-1df1-4dfc-8f1e-5f9efb1d0f77
+status: experimental
+description: |
+    Detects package files or install metadata of pymilvus 3.0.6 (PyPI) or 3.1.0rc122 (TestPyPI) being created.
+    Both versions carry a credential stealer that runs on import. The version numbers are confirmed by the
+    maintainers; the file names follow the Python packaging naming standard and were not tested against a live install.
+references:
+    - https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7
+    - https://github.com/milvus-io/pymilvus/issues/4037
+    - https://packaging.python.org/en/latest/specifications/recording-installed-packages/
+    - https://netsec101.com/?p=1227
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - detection.emerging-threats
+logsource:
+    category: file_event
+detection:
+    selection:
+        TargetFilename|contains:
+            - 'pymilvus-3.0.6.dist-info'
+            - 'pymilvus-3.0.6-py3-none-any.whl'
+            - 'pymilvus-3.0.6.tar.gz'
+            - 'pymilvus-3.1.0rc122.dist-info'
+            - 'pymilvus-3.1.0rc122-py3-none-any.whl'
+            - 'pymilvus-3.1.0rc122.tar.gz'
+    condition: selection
+falsepositives:
+    - Malware researchers or package mirrors that store the files on purpose
+level: high
