@@ -8,7 +8,7 @@ description: |
 references:
     - https://labs.cloudsecurityalliance.org/research/csa-research-note-sap-source-code-token-compromise-20261129/
     - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/identifying-audit-log-events-performed-by-an-access-token
-    - https://netsec101.com/?p=632
+    - https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-01
 tags:

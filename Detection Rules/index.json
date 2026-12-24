@@ -459,10 +459,10 @@
         "path":  "Detection Rules/Cloud/SaaS/github_audit_branch_protection_or_signing_requirement_changed.yml",
         "logsource":  "github/audit",
         "attack":  [
-                       "T1562.001"
+                       "T1685"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "defense-impairment"
                     ],
         "level":  "medium",
         "status":  "experimental",
@@ -470,8 +470,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=632",
-        "updated":  "2026-12-01"
+        "article":  "https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "20a118bf-0c33-4456-a141-331a7a3230e4",
@@ -491,8 +491,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=632",
-        "updated":  "2026-12-01"
+        "article":  "https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "aa421b51-1377-46e7-a151-ba9b3f319167",
@@ -514,8 +514,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=632",
-        "updated":  "2026-12-01"
+        "article":  "https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "b64a349c-cf77-490c-9b48-47904283a24f",
@@ -580,8 +580,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=632",
-        "updated":  "2026-12-01"
+        "article":  "https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "f57f97cb-1df1-4dfc-8f1e-5f9efb1d0f77",

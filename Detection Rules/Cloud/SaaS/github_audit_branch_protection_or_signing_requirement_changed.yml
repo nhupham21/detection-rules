@@ -9,12 +9,13 @@ description: |
 references:
     - https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/
     - https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise
-    - https://netsec101.com/?p=632
+    - https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-01
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
-    - attack.t1562.001
+    - attack.defense-impairment
+    - attack.t1685
 logsource:
     product: github
     service: audit
