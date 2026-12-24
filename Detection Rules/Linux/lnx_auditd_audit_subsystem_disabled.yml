@@ -8,14 +8,15 @@ description: |
     not observed in the lab, so that branch is inferred. Expect benign hits on every reboot and
     maintenance window, so hunt rather than page.
 references:
-    - https://attack.mitre.org/techniques/T1562/001/
+    - https://attack.mitre.org/techniques/T1685/004/
     - https://github.com/linux-audit/audit-documentation
-    - https://netsec101.com/?p=1293
+    - https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-24
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
-    - attack.t1562.001
+    - attack.defense-impairment
+    - attack.t1685.004
     - detection.threat-hunting
 logsource:
     product: linux

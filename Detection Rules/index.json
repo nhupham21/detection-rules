@@ -995,11 +995,11 @@
         "path":  "Detection Rules/Linux/lnx_auditd_audit_config_tampering.yml",
         "logsource":  "auditd",
         "attack":  [
-                       "T1562.001",
-                       "T1070.002"
+                       "T1685.004",
+                       "T1685.006"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "defense-impairment"
                     ],
         "level":  "high",
         "status":  "test",
@@ -1007,8 +1007,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "442e5ca6-0533-48b4-b637-eaf535a501e8",
@@ -1017,10 +1017,10 @@
         "path":  "Detection Rules/Linux/lnx_auditd_audit_subsystem_disabled.yml",
         "logsource":  "auditd",
         "attack":  [
-                       "T1562.001"
+                       "T1685.004"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "defense-impairment"
                     ],
         "level":  "low",
         "status":  "experimental",
@@ -1028,8 +1028,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "9a620f8b-8720-41bc-b54c-a0eada361382",
@@ -1168,8 +1168,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "1dca6289-60e4-439f-a2c0-6a4b3dc86ce4",
@@ -1323,8 +1323,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "af2f763f-4bd2-4096-8fae-ae602e2a1d37",
@@ -1650,8 +1650,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "7aa76498-2cd3-4977-9221-f4f750fe42e8",
@@ -1672,8 +1672,8 @@
         "cves":  [
 
                  ],
-        "article":  "https://netsec101.com/?p=1293",
-        "updated":  "2026-12-24"
+        "article":  "https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/",
+        "updated":  "2026-12-25"
     },
     {
         "id":  "8b70f30f-bb47-49f3-b398-4ff7379f0ca2",

@@ -13,7 +13,7 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1547/006/
     - https://github.com/linux-audit/audit-documentation
-    - https://netsec101.com/?p=1293
+    - https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-24
 tags:

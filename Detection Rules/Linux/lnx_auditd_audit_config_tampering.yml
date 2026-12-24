@@ -8,15 +8,16 @@ description: |
     the key 'audit_tamper'. The lab confirmed writes to /etc/audit/rules.d/ and to
     /var/log/audit/audit.log were recorded under this key.
 references:
-    - https://attack.mitre.org/techniques/T1562/001/
-    - https://attack.mitre.org/techniques/T1070/002/
-    - https://netsec101.com/?p=1293
+    - https://attack.mitre.org/techniques/T1685/004/
+    - https://attack.mitre.org/techniques/T1685/006/
+    - https://netsec101.com/2026/12/24/linux-auditd-security-monitoring-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-24
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
-    - attack.t1562.001
-    - attack.t1070.002
+    - attack.defense-impairment
+    - attack.t1685.004
+    - attack.t1685.006
 logsource:
     product: linux
     service: auditd
