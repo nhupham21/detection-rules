@@ -668,7 +668,7 @@
                      "CVE-2026-145693"
                  ],
         "article":  "https://netsec101.com/?p=759",
-        "updated":  "2026-12-08"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "66b2c18e-6f00-4ccd-b094-c5aa3c98f5ee",
@@ -689,7 +689,7 @@
                      "CVE-2026-145693"
                  ],
         "article":  "https://netsec101.com/?p=759",
-        "updated":  "2026-12-08"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "dea45587-6880-44fa-a01f-399be66ea9c5",
@@ -3058,10 +3058,10 @@
         "path":  "Detection Rules/Windows/posh_ps_exchange_eems_m2_owa_csp_mitigation_removed.yml",
         "logsource":  "windows/ps_script",
         "attack":  [
-                       "T1562.001"
+                       "T1685"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "defense-impairment"
                     ],
         "level":  "high",
         "status":  "experimental",
@@ -3070,7 +3070,7 @@
                      "CVE-2026-145693"
                  ],
         "article":  "https://netsec101.com/?p=759",
-        "updated":  "2026-12-08"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "12fcabd2-c0ee-41a8-9ca3-e150e7f57fc2",
@@ -3079,10 +3079,10 @@
         "path":  "Detection Rules/Windows/win_exchange_emergency_mitigation_disabled_or_blocked.yml",
         "logsource":  "windows/msexchange-management",
         "attack":  [
-                       "T1562.001"
+                       "T1685"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "defense-impairment"
                     ],
         "level":  "medium",
         "status":  "experimental",
@@ -3091,7 +3091,7 @@
                      "CVE-2026-145693"
                  ],
         "article":  "https://netsec101.com/?p=759",
-        "updated":  "2026-12-08"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "f1d689ab-4606-4e25-9dd7-a8ba343f1e1a",

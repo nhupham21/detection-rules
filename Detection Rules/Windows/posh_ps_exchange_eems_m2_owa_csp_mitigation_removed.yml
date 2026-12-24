@@ -11,9 +11,10 @@ references:
     - https://netsec101.com/?p=759
 author: netsec101.com
 date: 2026-12-08
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
-    - attack.t1562.001
+    - attack.defense-impairment
+    - attack.t1685
     - cve.2026-145693
     - detection.emerging-threats
 logsource:
