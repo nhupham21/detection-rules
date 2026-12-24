@@ -1,0 +1,38 @@
+title: Kernel Module Load via init_module or finit_module (Auditd)
+id: b69f0640-57ab-4641-b1cb-66931b275325
+status: test
+description: |
+    Detects a kernel module being loaded through the init_module or finit_module syscall. Attackers
+    load modules to install rootkits or kernel-level persistence. The lab captured a load as
+    comm=modprobe exe=/usr/bin/kmod syscall=finit_module alongside a type=KERN_MODULE record.
+    Caveat: this rule matches the interpreted syscall names and the login id as 'unset'. Raw auditd
+    keeps the numeric syscall (finit_module is 313) and auid=4294967295, and only appends the
+    resolved SYSCALL= and AUID= as separate fields under ENRICHED, so the rule assumes the auditd
+    Sigma pipeline (or ausearch -i style normalization) maps numeric syscall and auid to names. If
+    yours does not, match the numeric syscalls and auid=4294967295 instead.
+references:
+    - https://attack.mitre.org/techniques/T1547/006/
+    - https://github.com/linux-audit/audit-documentation
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.006
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'SYSCALL'
+        syscall:
+            - 'init_module'
+            - 'finit_module'
+    filter_boot_time:
+        auid: 'unset'
+    condition: selection and not filter_boot_time
+falsepositives:
+    - Legitimate driver or module loads by an administrator (modprobe, insmod) after login
+    - Virtualization or hardware agents loading modules under an interactive session
+level: medium

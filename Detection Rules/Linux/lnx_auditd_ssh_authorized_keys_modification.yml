@@ -1,0 +1,30 @@
+title: SSH authorized_keys Modification via Auditd
+id: 8b08fad5-9dcf-48f4-a6ff-f2f8a8dc75e0
+status: test
+description: |
+    Detects a write or attribute change under a monitored .ssh directory (for example
+    /root/.ssh/ or a user's ~/.ssh/), which covers an attacker appending their key to
+    authorized_keys for persistent access. Relies on an auditd watch tagging the event with
+    the key 'ssh_keys'.
+references:
+    - https://attack.mitre.org/techniques/T1098/004/
+    - https://github.com/linux-audit/audit-documentation
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.persistence
+    - attack.t1098.004
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'SYSCALL'
+        key: 'ssh_keys'
+    condition: selection
+falsepositives:
+    - A user adding their own key with ssh-copy-id or by editing authorized_keys
+    - Configuration management or cloud-init provisioning keys on first boot
+    - Key rotation performed by an orchestration tool
+level: medium

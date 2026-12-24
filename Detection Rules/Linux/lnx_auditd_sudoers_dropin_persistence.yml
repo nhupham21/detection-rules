@@ -1,0 +1,29 @@
+title: Sudoers Drop-In File Written via Auditd
+id: 7aa76498-2cd3-4977-9221-f4f750fe42e8
+status: test
+description: |
+    Detects a write or attribute change to /etc/sudoers or a file under /etc/sudoers.d/, which
+    attackers use to grant themselves passwordless root through a drop-in rule. Relies on an auditd
+    watch (-w /etc/sudoers.d/ -p wa) that tags the event with the key 'priv_esc'.
+references:
+    - https://attack.mitre.org/techniques/T1548/003/
+    - https://github.com/linux-audit/audit-documentation
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.privilege-escalation
+    - attack.persistence
+    - attack.t1548.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'SYSCALL'
+        key: 'priv_esc'
+    condition: selection
+falsepositives:
+    - Package installs that drop a sudoers file under /etc/sudoers.d/ (configure visudo-managed packages)
+    - Administrators editing sudoers through visudo or a configuration-management tool (Ansible, Puppet, Salt)
+level: high

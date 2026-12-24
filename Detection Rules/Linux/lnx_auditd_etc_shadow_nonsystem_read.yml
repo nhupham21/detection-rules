@@ -1,0 +1,48 @@
+title: Non-System Read of /etc/shadow via Auditd
+id: 3ed8c183-c7bd-49e1-af13-4679039fe361
+status: test
+description: |
+    Detects a process other than the usual authentication and account-management tools reading
+    /etc/shadow, which is credential dumping. Assumes an auditd rule that tags an interactive
+    (auid>=1000) read of /etc/shadow with the key 'shadow_read', so this rule already excludes
+    system daemons that read the file under their own service account.
+references:
+    - https://attack.mitre.org/techniques/T1003/008/
+    - https://github.com/linux-audit/audit-documentation
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.credential-access
+    - attack.t1003.008
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'SYSCALL'
+        key: 'shadow_read'
+    filter_auth_and_account_tools:
+        comm:
+            - 'sshd'
+            - 'sudo'
+            - 'su'
+            - 'login'
+            - 'unix_chkpwd'
+            - 'unix_update'
+            - 'passwd'
+            - 'chpasswd'
+            - 'useradd'
+            - 'usermod'
+            - 'userdel'
+            - 'gpasswd'
+            - 'newgrp'
+            - 'systemd'
+            - 'systemd-logind'
+            - 'accounts-daemon'
+    condition: selection and not filter_auth_and_account_tools
+falsepositives:
+    - PAM stack (sshd, login, su, sudo) reading /etc/shadow during authentication
+    - Account-management tools (passwd, chpasswd, usermod) that the filter does not cover in your distro
+    - Backup or configuration-management agents that read /etc/shadow under an interactive login id
+level: high

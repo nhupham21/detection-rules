@@ -1,0 +1,35 @@
+title: Audit Subsystem Disabled or Daemon Stopped (Auditd)
+id: 442e5ca6-0533-48b4-b637-eaf535a501e8
+status: experimental
+description: |
+    Threat-hunting rule for the audit trail going quiet: the kernel audit subsystem being turned
+    off (CONFIG_CHANGE op=set audit_enabled=0, as from 'auditctl -e 0') or the daemon terminating
+    (DAEMON_END). The lab captured DAEMON_END on a normal restart; the explicit-disable record was
+    not observed in the lab, so that branch is inferred. Expect benign hits on every reboot and
+    maintenance window, so hunt rather than page.
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://github.com/linux-audit/audit-documentation
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+    - detection.threat-hunting
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection_disabled:
+        type: 'CONFIG_CHANGE'
+        op: 'set'
+        audit_enabled: 0
+    selection_daemon_end:
+        type: 'DAEMON_END'
+    condition: 1 of selection_*
+falsepositives:
+    - Scheduled reboots and shutdowns, which stop auditd and emit DAEMON_END
+    - Legitimate administrator maintenance that restarts or reconfigures the audit service
+    - Package upgrades to auditd that restart the daemon
+level: low

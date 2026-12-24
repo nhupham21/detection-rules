@@ -1,0 +1,32 @@
+title: Audit Configuration or Log File Tampering via Auditd
+id: c731f139-8778-4678-95a9-199164618488
+status: test
+description: |
+    Detects a write or attribute change to the audit configuration or log directories
+    (/etc/audit/ and /var/log/audit/), which an attacker touches to edit rules, silence
+    monitoring or corrupt the audit trail. Relies on an auditd watch tagging the event with
+    the key 'audit_tamper'. The lab confirmed writes to /etc/audit/rules.d/ and to
+    /var/log/audit/audit.log were recorded under this key.
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://attack.mitre.org/techniques/T1070/002/
+    - https://netsec101.com/?p=1293
+author: netsec101.com
+date: 2026-12-24
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+    - attack.t1070.002
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'SYSCALL'
+        key: 'audit_tamper'
+    condition: selection
+falsepositives:
+    - Administrators editing rules under /etc/audit/rules.d/ then running augenrules
+    - Package updates to the audit or audisp packages rewriting files under /etc/audit/
+    - Log rotation acting on /var/log/audit/ (scope out the logrotate or auditd rotation process)
+level: high
