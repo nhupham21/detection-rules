@@ -12,10 +12,11 @@ references:
     - https://netsec101.com/?p=476
 author: netsec101.com
 date: 2026-11-23
+modified: 2026-12-25
 tags:
     - attack.initial-access
     - attack.t1190
-    - attack.defense-evasion
+    - attack.stealth
     - attack.t1036.008
     - cve.2026-125396
     - cve.2026-65640

@@ -10,8 +10,9 @@ references:
     - https://netsec101.com/?p=328
 author: netsec101.com
 date: 2026-11-18
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
+    - attack.stealth
     - attack.privilege-escalation
     - attack.t1134.002
 logsource:

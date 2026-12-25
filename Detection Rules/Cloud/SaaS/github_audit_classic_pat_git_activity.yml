@@ -11,8 +11,9 @@ references:
     - https://netsec101.com/2026/12/01/sap-github-token-breach-project-granite-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-01
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
+    - attack.lateral-movement
     - attack.t1550.001
     - detection.threat-hunting
 logsource:

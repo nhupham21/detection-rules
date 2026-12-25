@@ -483,7 +483,7 @@
                        "T1550.001"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "lateral-movement"
                     ],
         "level":  "low",
         "status":  "experimental",
@@ -506,7 +506,7 @@
                    ],
         "tactics":  [
                         "impact",
-                        "defense-evasion"
+                        "lateral-movement"
                     ],
         "level":  "medium",
         "status":  "experimental",
@@ -572,7 +572,7 @@
                    ],
         "tactics":  [
                         "collection",
-                        "defense-evasion"
+                        "lateral-movement"
                     ],
         "level":  "medium",
         "status":  "experimental",
@@ -2032,7 +2032,7 @@
                    ],
         "tactics":  [
                         "initial-access",
-                        "defense-evasion"
+                        "stealth"
                     ],
         "level":  "medium",
         "status":  "experimental",
@@ -2042,7 +2042,7 @@
                      "CVE-2026-65640"
                  ],
         "article":  "https://netsec101.com/?p=476",
-        "updated":  "2026-11-23"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "38f9dac1-a7f5-4786-98d1-34b423be118a",
@@ -3104,7 +3104,7 @@
                        "T1190"
                    ],
         "tactics":  [
-                        "defense-evasion",
+                        "stealth",
                         "initial-access"
                     ],
         "level":  "high",
@@ -3115,7 +3115,7 @@
                      "CVE-2026-105519"
                  ],
         "article":  "https://netsec101.com/2026/12/15/nemesiis-sorry-ransomware-exchange-cve-2026-105519-sigma-detection-rules/",
-        "updated":  "2026-12-14"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "ffd31285-6675-4535-90f7-af9404d20863",
@@ -3127,7 +3127,7 @@
                        "T1218.007"
                    ],
         "tactics":  [
-                        "defense-evasion"
+                        "stealth"
                     ],
         "level":  "medium",
         "status":  "test",
@@ -3136,7 +3136,7 @@
                      "CVE-2026-84869"
                  ],
         "article":  "https://netsec101.com/?p=328",
-        "updated":  "2026-11-18"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "c3f49f35-066f-42d7-b720-bcfd334be157",
@@ -3171,7 +3171,7 @@
                    ],
         "tactics":  [
                         "command-and-control",
-                        "defense-evasion"
+                        "stealth"
                     ],
         "level":  "critical",
         "status":  "test",
@@ -3180,7 +3180,7 @@
                      "CVE-2026-84869"
                  ],
         "article":  "https://netsec101.com/?p=328",
-        "updated":  "2026-11-18"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "b26a2270-b36d-4b9c-b7b4-8a85d52294a0",
@@ -3192,7 +3192,7 @@
                        "T1134.002"
                    ],
         "tactics":  [
-                        "defense-evasion",
+                        "stealth",
                         "privilege-escalation"
                     ],
         "level":  "medium",
@@ -3202,7 +3202,7 @@
                      "CVE-2026-84869"
                  ],
         "article":  "https://netsec101.com/?p=328",
-        "updated":  "2026-11-18"
+        "updated":  "2026-12-25"
     },
     {
         "id":  "f7521fb5-300b-4416-97d4-6fec90c317f9",

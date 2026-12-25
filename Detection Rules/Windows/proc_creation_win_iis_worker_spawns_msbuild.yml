@@ -12,8 +12,9 @@ references:
     - https://netsec101.com/2026/12/15/nemesiis-sorry-ransomware-exchange-cve-2026-105519-sigma-detection-rules/
 author: netsec101.com
 date: 2026-12-14
+modified: 2026-12-25
 tags:
-    - attack.defense-evasion
+    - attack.stealth
     - attack.t1127.001
     - attack.initial-access
     - attack.t1190
